@@ -2,81 +2,40 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
-import { PageHero } from "@/components/page-hero";
-import { Container } from "@/components/ui/container";
-import {
-  type ErpCmsService,
-  asStringArray,
-  erpFetch,
-} from "@/lib/erp-api";
+import { ButtonLink } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+import { Section, SectionIntro } from "@/components/ui/section";
+import { getServiceWithCms } from "@/lib/cms-services";
+import { fourStageProcess } from "@/lib/process";
 import { getBreadcrumbSchema, getServiceSchema, pageMetadata } from "@/lib/seo";
-import {
-  type Service,
-  getRelatedServices,
-  getService,
-  services,
-} from "@/lib/services";
+import { getRelatedServices, services } from "@/lib/services";
 
 type Params = { slug: string };
-type ServicePayload = { service: ErpCmsService };
-
-function cmsToService(cms: ErpCmsService): Service {
-  const features = asStringArray(cms.featuresJson);
-  return {
-    slug: cms.slug,
-    title: cms.name,
-    shortTitle: cms.name,
-    navLabel: cms.name,
-    summary: cms.summary || cms.description || "",
-    description: cms.description || cms.summary || "",
-    whoFor: cms.summary || "Teams looking for a practical digital solution for their workflow.",
-    includes: features.length
-      ? features
-      : ["Discovery and scoping", "Design and implementation", "Launch support"],
-    outcomes: [
-      "A clear delivery plan matched to your business",
-      "A product your team can use day to day",
-      "A path for ongoing improvement after launch",
-    ],
-    related: [],
-    href: `/services/${cms.slug}`,
-    motif: "gears",
-  };
-}
-
-async function resolveService(slug: string): Promise<Service | null> {
-  const cms = await erpFetch<ServicePayload>(`/api/public/services/${slug}`);
-  if (cms?.service) return cmsToService(cms.service);
-  return getService(slug) ?? null;
-}
 
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<Params>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
-  const service = await resolveService(slug);
+  const service = await getServiceWithCms(slug);
   if (!service) return {};
   return pageMetadata({
-    title: `${service.title} | Software development Chennai`,
-    description: service.description,
+    title: `${service.title} | LoopC`,
+    description: service.summary,
     path: service.href,
   });
 }
 
 export default async function ServiceDetailPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
-  const service = await resolveService(slug);
+  const service = await getServiceWithCms(slug);
   if (!service) notFound();
   const related = getRelatedServices(service.slug);
+  const contactHref = `/contact?intent=project&service=${service.contactService}`;
 
   return (
-    <div>
+    <>
       <JsonLd data={getServiceSchema(service)} />
       <JsonLd
         data={getBreadcrumbSchema([
@@ -85,51 +44,91 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
           { name: service.title, path: service.href },
         ])}
       />
-      <PageHero eyebrow="Service" title={service.title} description={service.description} dark />
-      <Container className="grid gap-12 py-16 lg:grid-cols-[1.2fr_0.8fr] sm:py-20">
-        <div>
-          <h2 className="type-h3 font-semibold text-slate-950">Who it is for</h2>
-          <p className="mt-3 text-slate-600">{service.whoFor}</p>
-          <h2 className="type-h3 mt-10 font-semibold text-slate-950">What the work includes</h2>
-          <ul className="mt-4 list-disc space-y-2 pl-5 text-slate-600">
-            {service.includes.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-          <h2 className="type-h3 mt-10 font-semibold text-slate-950">What you should expect</h2>
-          <ul className="mt-4 list-disc space-y-2 pl-5 text-slate-600">
-            {service.outcomes.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
+      <section className="on-dark relative overflow-hidden bg-[var(--dark)] text-white" aria-labelledby="service-title">
+        <div className="hero-mesh pointer-events-none absolute inset-0 opacity-50" aria-hidden />
+        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+          <nav aria-label="Breadcrumb" className="text-xs text-slate-400">
+            <Link href="/services" className="hover:text-white">
+              Services
+            </Link>{" "}
+            / <span className="text-slate-200">{service.shortTitle}</span>
+          </nav>
+          <span className="mt-6 inline-flex h-11 w-11 items-center justify-center rounded-lg bg-white/5 text-[#5cc8ff] ring-1 ring-white/10">
+            <Icon name={service.motif} />
+          </span>
+          <h1 id="service-title" className="type-h1 mt-5 max-w-3xl text-white">
+            {service.title}
+          </h1>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">{service.description}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <ButtonLink href={contactHref} size="lg" arrow>
+              Discuss your project
+            </ButtonLink>
+            <ButtonLink href="/work" size="lg" variant="outline-dark">
+              See case studies
+            </ButtonLink>
+          </div>
         </div>
-        <aside className="h-fit rounded-2xl border border-slate-200 bg-white p-6">
-          <p className="font-semibold text-slate-950">Start this conversation</p>
-          <p className="mt-2 text-sm text-slate-600">
-            Tell us the workflow. We will tell you whether this service is the right shape.
-          </p>
-          <Link
-            href={`/contact?service=${service.slug}`}
-            className="btn-primary mt-5 inline-flex rounded-full bg-gradient-to-r from-teal-700 to-teal-600 px-5 py-2.5 text-sm font-semibold text-white"
-          >
-            Start a Project
-          </Link>
-          {related.length ? (
-            <div className="mt-8 border-t border-slate-100 pt-6">
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Related</p>
-              <ul className="mt-3 space-y-2 text-sm">
-                {related.map((item) => (
-                  <li key={item.slug}>
-                    <Link href={item.href} className="text-teal-700 hover:underline">
-                      {item.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-        </aside>
-      </Container>
-    </div>
+      </section>
+
+      <Section tone="white" labelledBy="includes-title">
+        <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
+          <div>
+            <SectionIntro id="includes-title" eyebrow="Scope" title="What the work includes" />
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+              {service.includes.map((item) => (
+                <li key={item} className="flex gap-3 rounded-lg border border-[var(--border)] p-4 text-sm text-slate-700">
+                  <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-[var(--primary-dark)]" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <h2 className="type-h3 mt-12 text-[var(--text)]">What you should expect</h2>
+            <ul className="mt-4 space-y-3">
+              {service.outcomes.map((item) => (
+                <li key={item} className="flex gap-3 text-slate-700">
+                  <Icon name="check" className="mt-0.5 h-5 w-5 shrink-0 text-[var(--primary-dark)]" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <aside className="h-fit rounded-xl border border-[var(--border)] bg-[var(--background)] p-6">
+            <h2 className="font-semibold text-[var(--text)]">Who it is for</h2>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{service.whoFor}</p>
+            <ButtonLink href={contactHref} className="mt-6 w-full">
+              Start a conversation
+            </ButtonLink>
+            {related.length ? (
+              <div className="mt-8 border-t border-[var(--border)] pt-6">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">Related services</p>
+                <ul className="mt-3 space-y-2 text-sm">
+                  {related.map((item) => (
+                    <li key={item.slug}>
+                      <Link href={item.href} className="font-medium text-[var(--primary-dark)] hover:underline">
+                        {item.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </aside>
+        </div>
+      </Section>
+
+      <Section tone="light" labelledBy="service-process-title">
+        <SectionIntro id="service-process-title" eyebrow="How we deliver" title="Discover, design, develop, deploy." />
+        <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {fourStageProcess.map((step) => (
+            <li key={step.id} className="rounded-xl border border-[var(--border)] bg-white p-5">
+              <span className="text-sm font-bold text-[var(--primary-dark)]">{step.num}</span>
+              <h3 className="mt-2 font-semibold text-[var(--text)]">{step.title}</h3>
+              <p className="mt-1.5 text-sm text-[var(--muted)]">{step.summary}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+    </>
   );
 }

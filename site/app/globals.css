@@ -9,18 +9,21 @@
 @import "@fontsource/inter/700.css";
 
 :root {
-  --primary: #2563eb;
-  --primary-dark: #1d4ed8;
-  --secondary: #7c3aed;
-  --accent: #06b6d4;
-  --teal: #14b8a6;
-  --pink: #ec4899;
-  --purple: #8b5cf6;
-  --background: #f8fafc;
+  /* LoopC brand palette */
+  --primary: #087bff;
+  /* #087BFF is 4.0:1 on white; use --primary-dark for small text and button fills (AA). */
+  --primary-dark: #0058c7;
+  --secondary: #00b9f1;
+  --accent: #00b9f1;
+  --teal: #00b9f1;
+  --pink: #087bff;
+  --purple: #087bff;
+  --background: #f7f9fc;
   --surface: #ffffff;
-  --dark: #0b1020;
-  --navy: #111827;
-  --navy-mid: #1e293b;
+  --dark: #080d18;
+  --dark-surface: #101827;
+  --navy: #080d18;
+  --navy-mid: #101827;
   --text: #111827;
   --muted: #64748b;
   --border: #e2e8f0;
@@ -31,15 +34,34 @@
   --brand: var(--primary);
   --brand-bright: var(--accent);
   --brand-deep: var(--primary-dark);
-  --ring-glow: rgba(37, 99, 235, 0.28);
-  --violet-glow: rgba(124, 58, 237, 0.22);
-  --cyan-glow: rgba(6, 182, 212, 0.2);
-  --gradient-primary: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
-  --gradient-cyan-blue: linear-gradient(135deg, #06b6d4 0%, #2563eb 100%);
-  --gradient-purple-pink: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
-  --gradient-teal-cyan: linear-gradient(135deg, #14b8a6 0%, #06b6d4 100%);
+  --ring-glow: rgba(8, 123, 255, 0.28);
+  --violet-glow: rgba(8, 123, 255, 0.18);
+  --cyan-glow: rgba(0, 185, 241, 0.2);
+  --gradient-primary: linear-gradient(135deg, #087bff 0%, #0058c7 100%);
+  --gradient-brand: linear-gradient(135deg, #00b9f1 0%, #087bff 55%, #0047ff 100%);
+  --gradient-cyan-blue: linear-gradient(135deg, #00b9f1 0%, #087bff 100%);
+  --gradient-purple-pink: var(--gradient-cyan-blue);
+  --gradient-teal-cyan: var(--gradient-cyan-blue);
+
+  /* Typography */
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Layout, radius, elevation, motion */
+  --container: 72rem;
+  --container-wide: 80rem;
+  --container-prose: 42rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --shadow-sm: 0 1px 2px rgba(8, 13, 24, 0.05);
+  --shadow-md: 0 1px 2px rgba(8, 13, 24, 0.04), 0 12px 32px -20px rgba(8, 13, 24, 0.12);
+  --shadow-lg: 0 2px 4px rgba(8, 13, 24, 0.04), 0 32px 64px -32px rgba(8, 13, 24, 0.22);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --focus-ring: 0 0 0 3px rgba(8, 123, 255, 0.35);
 }
 
 @theme inline {
@@ -168,7 +190,7 @@ html h6 {
 }
 
 .text-gradient {
-  background: var(--gradient-primary);
+  background: var(--gradient-brand);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -225,7 +247,7 @@ html h6 {
 .hero-dashboard-frame {
   position: relative;
   border-radius: 1.125rem;
-  filter: drop-shadow(0 40px 80px rgba(37, 99, 235, 0.28));
+  filter: drop-shadow(0 40px 80px rgba(8, 123, 255, 0.28));
 }
 
 .hero-dashboard-frame::before {
@@ -237,9 +259,9 @@ html h6 {
   padding: 1.5px;
   background: linear-gradient(
     135deg,
-    rgba(37, 99, 235, 0.7),
-    rgba(124, 58, 237, 0.5),
-    rgba(6, 182, 212, 0.45)
+    rgba(8, 123, 255, 0.7),
+    rgba(0, 185, 241, 0.5),
+    rgba(0, 185, 241, 0.45)
   );
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
@@ -260,8 +282,8 @@ html h6 {
   border-radius: 50%;
   background: radial-gradient(
     ellipse at center,
-    rgba(37, 99, 235, 0.35) 0%,
-    rgba(124, 58, 237, 0.18) 40%,
+    rgba(8, 123, 255, 0.35) 0%,
+    rgba(0, 185, 241, 0.18) 40%,
     transparent 70%
   );
   pointer-events: none;
@@ -300,8 +322,8 @@ html h6 {
   width: 3px;
   height: 3px;
   border-radius: 50%;
-  background: rgba(6, 182, 212, 0.65);
-  box-shadow: 0 0 8px rgba(37, 99, 235, 0.45);
+  background: rgba(0, 185, 241, 0.65);
+  box-shadow: 0 0 8px rgba(8, 123, 255, 0.45);
   animation: particle-drift var(--particle-dur, 10s) ease-in-out infinite;
   animation-delay: var(--particle-delay, 0s);
 }
@@ -355,7 +377,7 @@ html h6 {
 .edge-light {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 0 0 1px rgba(37, 99, 235, 0.1);
+    0 0 0 1px rgba(8, 123, 255, 0.1);
 }
 
 /* Motion */
@@ -469,8 +491,8 @@ html h6 {
   transform: translateY(-2px);
   filter: brightness(1.06);
   box-shadow:
-    0 14px 32px rgba(37, 99, 235, 0.32),
-    0 0 24px rgba(37, 99, 235, 0.35);
+    0 14px 32px rgba(8, 123, 255, 0.32),
+    0 0 24px rgba(8, 123, 255, 0.35);
 }
 
 .btn-primary .btn-arrow {
@@ -511,10 +533,10 @@ html h6 {
 
 .lift-card:hover {
   transform: translateY(-8px);
-  border-color: rgba(37, 99, 235, 0.4);
+  border-color: rgba(8, 123, 255, 0.4);
   box-shadow:
     0 12px 24px -12px rgba(15, 23, 42, 0.1),
-    0 32px 64px -20px rgba(37, 99, 235, 0.32);
+    0 32px 64px -20px rgba(8, 123, 255, 0.32);
 }
 
 .premium-card {
@@ -531,9 +553,9 @@ html h6 {
   padding: 1px;
   background: linear-gradient(
     135deg,
-    rgba(37, 99, 235, 0),
-    rgba(124, 58, 237, 0),
-    rgba(6, 182, 212, 0)
+    rgba(8, 123, 255, 0),
+    rgba(0, 185, 241, 0),
+    rgba(0, 185, 241, 0)
   );
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
@@ -552,9 +574,9 @@ html h6 {
   opacity: 1;
   background: linear-gradient(
     135deg,
-    rgba(37, 99, 235, 0.55),
-    rgba(124, 58, 237, 0.4),
-    rgba(6, 182, 212, 0.35)
+    rgba(8, 123, 255, 0.55),
+    rgba(0, 185, 241, 0.4),
+    rgba(0, 185, 241, 0.35)
   );
 }
 
@@ -661,7 +683,7 @@ html h6 {
 }
 
 .section-band-gradient {
-  background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+  background: linear-gradient(180deg, #f7f9fc 0%, #eef5ff 100%);
   padding-top: 5rem;
   padding-bottom: 5rem;
 }
@@ -688,7 +710,7 @@ html h6 {
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.05) inset,
     0 32px 72px -28px rgba(15, 23, 42, 0.75),
-    0 0 60px -20px rgba(37, 99, 235, 0.35);
+    0 0 60px -20px rgba(8, 123, 255, 0.35);
 }
 
 .browser-frame-bar {
@@ -705,14 +727,14 @@ html h6 {
   border-radius: 1.5rem;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: #020617;
-  box-shadow: 0 30px 70px -28px rgba(37, 99, 235, 0.4);
+  box-shadow: 0 30px 70px -28px rgba(8, 123, 255, 0.4);
 }
 
 .hero-image-glow {
   box-shadow:
-    0 0 0 1px rgba(37, 99, 235, 0.22),
-    0 28px 90px -18px rgba(37, 99, 235, 0.5),
-    0 0 80px -30px rgba(124, 58, 237, 0.4);
+    0 0 0 1px rgba(8, 123, 255, 0.22),
+    0 28px 90px -18px rgba(8, 123, 255, 0.5),
+    0 0 80px -30px rgba(0, 185, 241, 0.4);
 }
 
 .hero-image-hover {
@@ -724,9 +746,9 @@ html h6 {
 .hero-image-hover:hover {
   transform: translateY(-10px) scale(1.02);
   box-shadow:
-    0 0 0 1px rgba(124, 58, 237, 0.35),
-    0 40px 100px -16px rgba(37, 99, 235, 0.6),
-    0 0 100px -24px rgba(6, 182, 212, 0.35);
+    0 0 0 1px rgba(0, 185, 241, 0.35),
+    0 40px 100px -16px rgba(8, 123, 255, 0.6),
+    0 0 100px -24px rgba(0, 185, 241, 0.35);
 }
 
 /* Soft surface cards used across marketing pages */
@@ -755,9 +777,9 @@ html h6 {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(37, 99, 235, 0.5) 25%,
-    rgba(124, 58, 237, 0.55) 55%,
-    rgba(6, 182, 212, 0.4) 80%,
+    rgba(8, 123, 255, 0.5) 25%,
+    rgba(0, 185, 241, 0.55) 55%,
+    rgba(0, 185, 241, 0.4) 80%,
     transparent 100%
   );
 }

@@ -41,7 +41,7 @@ export function PageHero({
             <div className="pointer-events-none absolute inset-0 grid-bg opacity-40" />
             <div className="hero-mesh pointer-events-none absolute inset-0 opacity-55" />
             <div className="pointer-events-none absolute -left-24 top-0 h-72 w-72 rounded-full bg-blue-500/25 blur-3xl" />
-            <div className="pointer-events-none absolute right-0 top-10 h-64 w-64 rounded-full bg-violet-500/20 blur-3xl" />
+            <div className="pointer-events-none absolute right-0 top-10 h-64 w-64 rounded-full bg-cyan-400/15 blur-3xl" />
             <div className="pointer-events-none absolute bottom-0 left-1/3 h-48 w-48 rounded-full bg-cyan-400/10 blur-3xl" />
           </>
         )}
@@ -96,7 +96,7 @@ export function PageHero({
             />
           </div>
           <div className="pointer-events-none absolute -left-20 top-0 h-64 w-64 rounded-full bg-blue-500/10 blur-3xl" />
-          <div className="pointer-events-none absolute -right-16 bottom-0 h-56 w-56 rounded-full bg-violet-500/10 blur-3xl" />
+          <div className="pointer-events-none absolute -right-16 bottom-0 h-56 w-56 rounded-full bg-cyan-400/10 blur-3xl" />
         </>
       )}
       <Container className="relative">

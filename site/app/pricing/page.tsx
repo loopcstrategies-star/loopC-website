@@ -97,21 +97,21 @@ export default async function PricingPage() {
       />
       <PageHero
         eyebrow="Pricing"
-        title="Plans that grow with your business."
-        description="Subscribe monthly or yearly. Enterprise teams can talk to us for custom modules, limits and support."
+        title="LoopC BCS plans that grow with your business."
+        description="Subscribe monthly or yearly. Enterprise teams can talk to us about custom modules, limits and support. Custom software projects are quoted separately."
         dark
         backgroundImage="/images/page-heroes/pricing.jpg"
       />
       <Container className="py-16 sm:py-20">
         <p className="mx-auto mb-10 max-w-2xl text-center text-slate-600">
-          LoopC ERP plans include the modules your team needs today — with room to upgrade as
-          operations expand. Enterprise pricing covers customization, integrations and priority support.
+          LoopC BCS editions include the modules your team needs today, with room to upgrade as
+          operations expand. Enterprise pricing covers customisation, integrations and priority support.
         </p>
         <PricingPlans plans={plans} erpBase={erp} />
         <p className="mt-10 text-center text-sm text-slate-500">
           Already have an account?{" "}
           <a href={`${erp}/login`} className="font-semibold text-[var(--primary)] hover:underline">
-            Log in to LoopC ERP
+            Log in to LoopC BCS
           </a>
         </p>
       </Container>

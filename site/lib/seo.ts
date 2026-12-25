@@ -5,21 +5,18 @@ import type { Service } from "@/lib/services";
 import { getPublishedEmail, getSiteUrl, isPublished, siteConfig } from "@/lib/site-config";
 
 export const defaultSiteTitle =
-  "LoopC Business Strategies | Enterprise ERP & Business Technology";
+  "LoopC | Business Software, LoopC BCS & Custom Software Development";
 
 export const defaultSiteDescription =
-  "LoopC Business Strategies provides business technology solutions and subscription-based ERP software, along with web, mobile and custom SaaS solutions for modern businesses.";
+  "LoopC builds business software and digital products: LoopC BCS (Business Controlling System) with ERP, accounting, inventory and jewellery modules, plus custom software, web and mobile app development.";
 
-export const homePageTitle =
-  "LoopC Business Strategies | Enterprise ERP & Business Technology";
+export const homePageTitle = defaultSiteTitle;
 
-export const homePageDescription =
-  "LoopC Business Strategies provides business technology solutions and subscription-based ERP software, along with web, mobile and custom SaaS solutions for modern businesses.";
+export const homePageDescription = defaultSiteDescription;
 
-export const openGraphTitle = "LoopC Business Strategies";
+export const openGraphTitle = "LoopC — Technology that moves your business forward";
 
-export const openGraphDescription =
-  "LoopC Business Strategies provides business technology solutions and subscription-based ERP software, along with web, mobile and custom SaaS solutions for modern businesses.";
+export const openGraphDescription = defaultSiteDescription;
 
 /** Unique SEO copy for static public marketing pages. */
 export const pageSeo = {
@@ -28,93 +25,98 @@ export const pageSeo = {
     description: homePageDescription,
   },
   about: {
-    title: "About LoopC Business Strategies | Business Technology & Software",
+    title: "About LoopC | Business Software & Technology Company",
     description:
-      "Learn how LoopC designs practical, scalable digital products — from discovery to long-term support for growing businesses.",
+      "LoopC is a software products and technology company building LoopC BCS and custom web, mobile and business software for growing companies.",
+  },
+  products: {
+    title: "Products | LoopC BCS Business Software",
+    description:
+      "LoopC's business software products: LoopC BCS, the Business Controlling System with ERP, accounting, sales and purchase, inventory, jewellery and analytics modules.",
+  },
+  bcs: {
+    title: "LoopC BCS | Business Controlling System & ERP Software",
+    description:
+      "LoopC BCS is a business controlling system with ERP, accounting, sales and purchase, inventory, jewellery business management and analytics in one connected platform.",
   },
   services: {
-    title: "Software Development Services | LoopC Business Strategies",
+    title: "Software Development Services | Web, Mobile & Custom Software | LoopC",
     description:
-      "Web, mobile, SaaS, ERP customization, dashboards and business automation — digital solutions built around your goals.",
-  },
-  erp: {
-    title: "LoopC ERP | Connected Business Management Platform",
-    description:
-      "Run finance, sales, inventory, CRM, HR and reporting in one connected ERP — web and mobile for everyday operations.",
+      "Custom software, website, web application, Android, iOS and SaaS development, UI/UX design, API integration, automation and maintenance from LoopC.",
   },
   pricing: {
-    title: "LoopC ERP Pricing | Business Management Plans",
+    title: "LoopC BCS Pricing | Editions and Plans",
     description:
-      "Transparent INR plans for LoopC ERP — Starter, Business, Professional and Enterprise. Upgrade modules as you grow.",
+      "LoopC BCS editions in INR — choose the plan that fits your business today and upgrade as you grow. Enterprise pricing for custom requirements.",
   },
   contact: {
-    title: "Contact LoopC Business Strategies | Build Your Business Solution",
+    title: "Contact LoopC | Book a Demo or Discuss Your Project",
     description:
-      "Tell us about your project or ERP needs. We respond with a clear next step for custom software or LoopC ERP.",
-  },
-  features: {
-    title: "LoopC ERP Features | Modules for Everyday Operations",
-    description:
-      "Explore LoopC ERP modules for accounting, inventory, CRM, HR, payroll and reporting in one connected platform.",
+      "Book a LoopC BCS demo, discuss a custom software, web or mobile project, or request support from LoopC.",
   },
   solutions: {
-    title: "Business Software Solutions | LoopC Business Strategies",
+    title: "Business Software Solutions | LoopC",
     description:
-      "ERP, custom software, web apps and automation solutions that replace disconnected tools with systems that fit how you work.",
+      "Ready-made business software with LoopC BCS, custom development and integrations that replace disconnected tools with systems that fit how you work.",
   },
   work: {
-    title: "Our Work | Selected LoopC Product Stories",
-    description:
-      "Selected LoopC work and live products we stand behind — practical software built for real business operations.",
+    title: "Case Studies | LoopC",
+    description: "Real products LoopC has designed, built and continues to run — the challenge, approach and technology.",
   },
   industries: {
-    title: "Industries We Serve | ERP & Custom Software",
+    title: "Industries | Business Software for Jewellery, Retail, Trading & More | LoopC",
     description:
-      "LoopC delivers ERP and custom software for trading, wholesale, distribution and other growing Indian businesses.",
+      "LoopC BCS and custom software for jewellery, retail, wholesale, trading, distribution, manufacturing, logistics, healthcare, education and professional services.",
+  },
+  process: {
+    title: "Our Process | Discover, Design, Develop, Deploy | LoopC",
+    description:
+      "How LoopC delivers software: discovery, design, development and deployment with ongoing support — for BCS implementations and custom projects.",
+  },
+  faq: {
+    title: "FAQ | LoopC BCS and Software Development",
+    description: "Answers to common questions about LoopC BCS, custom software development, pricing, implementation and support.",
+  },
+  resources: {
+    title: "Resources | Guides, Articles and Documentation | LoopC",
+    description: "Articles, FAQs, the company brochure and product information from LoopC.",
   },
   privacy: {
-    title: "Privacy Policy | LoopC Business Strategies",
+    title: "Privacy Policy | LoopC",
     description:
       "How LoopC Business Strategies collects, uses and protects information when you use our website and related services.",
   },
   terms: {
-    title: "Terms of Use | LoopC Business Strategies",
-    description:
-      "Terms that govern use of the LoopC Business Strategies website and related public marketing materials.",
+    title: "Terms of Use | LoopC",
+    description: "Terms that govern use of the LoopC Business Strategies website and related public marketing materials.",
   },
   brochure: {
-    title: "Company Brochure | LoopC Business Strategies",
-    description:
-      "Overview of LoopC ERP and custom software services — print-friendly brochure for teams evaluating LoopC.",
+    title: "Company Brochure | LoopC",
+    description: "Overview of LoopC BCS and LoopC software development services — a print-friendly brochure.",
   },
   blog: {
-    title: "Blog & Insights | LoopC Business Strategies",
-    description:
-      "Articles on ERP, custom software and operations — published by LoopC Business Strategies.",
+    title: "Blog | LoopC",
+    description: "Articles on business software, BCS, custom development and operations — published by LoopC.",
   },
   cookies: {
-    title: "Cookie Policy | LoopC Business Strategies",
-    description:
-      "How LoopC Business Strategies uses cookies and similar technologies on the public website.",
-  },
-  benefits: {
-    title: "LoopC ERP Benefits | Why Teams Choose LoopC",
-    description:
-      "Practical benefits of LoopC ERP for growing businesses — connected operations, modular plans and clear subscription access.",
+    title: "Cookie Policy | LoopC",
+    description: "How LoopC Business Strategies uses cookies and similar technologies on the public website.",
   },
 } as const;
 
 export const sitemapPaths = [
   "/",
-  "/about",
+  "/products",
+  "/products/bcs",
   "/services",
   "/solutions",
-  "/erp",
-  "/features",
-  "/benefits",
+  "/industries",
+  "/about",
+  "/process",
   "/pricing",
   "/work",
-  "/industries",
+  "/resources",
+  "/faq",
   "/blog",
   "/contact",
   "/privacy",
@@ -143,7 +145,7 @@ export function pageMetadata({
 }): Metadata {
   const url = getAbsoluteUrl(path);
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: url },
     robots: index
@@ -300,32 +302,52 @@ export function getArticleSchema(post: {
   };
 }
 
-/** Marketing schema for LoopC ERP product page — no fake ratings. */
-export function getSoftwareApplicationSchema() {
-  return {
+/** Product schema for LoopC BCS — no ratings, and a price only when the catalogue provides one. */
+export function getSoftwareApplicationSchema({
+  name = "LoopC BCS",
+  description = pageSeo.bcs.description,
+  path = "/products/bcs",
+  lowPriceInr,
+}: {
+  name?: string;
+  description?: string;
+  path?: string;
+  lowPriceInr?: number | null;
+} = {}) {
+  const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: "LoopC ERP",
+    name,
     applicationCategory: "BusinessApplication",
+    applicationSubCategory: "Business Controlling System / ERP",
     operatingSystem: "Web",
-    description: pageSeo.erp.description,
-    url: getAbsoluteUrl("/erp"),
-    offers: {
-      "@type": "Offer",
-      url: getAbsoluteUrl("/pricing"),
-      priceCurrency: "INR",
-      availability: "https://schema.org/InStock",
-    },
+    description,
+    url: getAbsoluteUrl(path),
     provider: {
       "@type": "Organization",
       name: siteConfig.legalName,
       url: getSiteUrl(),
     },
   };
+  if (lowPriceInr && lowPriceInr > 0) {
+    schema.offers = {
+      "@type": "Offer",
+      url: getAbsoluteUrl("/pricing"),
+      price: lowPriceInr,
+      priceCurrency: "INR",
+    };
+  }
+  return schema;
 }
 
 export function getIndustryDescription(industry: Industry): string {
-  return `${industry.summary} LoopC delivers ERP and custom software for ${industry.title.toLowerCase()} businesses.`;
+  const offer =
+    industry.fit === "custom"
+      ? "custom software development"
+      : industry.fit === "bcs"
+        ? "LoopC BCS business software"
+        : "LoopC BCS and custom software";
+  return `${industry.summary} LoopC provides ${offer} for ${industry.title.toLowerCase()} businesses.`;
 }
 
 export function getProjectDescription(project: Project): string {

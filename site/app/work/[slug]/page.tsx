@@ -65,7 +65,7 @@ export default async function WorkDetailPage({ params }: { params: Promise<Param
 
           <aside className="space-y-6">
             <div className="on-dark rounded-2xl border border-slate-200/80 bg-[#050b16] p-6 text-white">
-              <p className="text-xs font-semibold uppercase tracking-wider text-teal-300">Gallery</p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#5cc8ff]">Gallery</p>
               <p className="mt-3 text-sm text-slate-300">{project.galleryNote}</p>
               <div className="mt-4 rounded-xl border border-white/10 bg-white/5 p-8 text-center text-sm text-slate-400">
                 Screenshots available on request
@@ -96,7 +96,7 @@ export default async function WorkDetailPage({ params }: { params: Promise<Param
           />
           <Link
             href="/contact?intent=project"
-            className="mt-6 inline-flex rounded-full bg-teal-500 px-5 py-2.5 text-sm font-semibold text-slate-950"
+            className="mt-6 inline-flex rounded-lg bg-[var(--primary-dark)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#004fb3]"
           >
             Start a project
           </Link>

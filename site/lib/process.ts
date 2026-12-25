@@ -65,79 +65,38 @@ export const deliveryProcess: ProcessStep[] = [
   },
 ];
 
-export const productStorySteps = [
-  "Idea",
-  "Business requirements",
-  "Product strategy",
-  "UX/UI",
-  "Development",
-  "Testing",
-  "Launch",
-  "Optimization",
-] as const;
-
-export const customSoftwareCapabilities = [
-  "Internal management systems",
-  "Customer portals",
-  "Employee applications",
-  "Inventory platforms",
-  "Workflow systems",
-  "Booking systems",
-  "CRM-style systems",
-  "Reporting platforms",
-  "Approval systems",
-  "Automation tools",
-  "Business intelligence dashboards",
-  "Industry-specific software",
-] as const;
-
-export const customSoftwareJourney: ProcessStep[] = [
+/** Four-stage summary used on the homepage and service pages. */
+export const fourStageProcess: ProcessStep[] = [
   {
-    id: "requirements",
+    id: "discover",
     num: "01",
-    title: "Requirements",
-    summary: "Understand the workflow, users and constraints.",
+    title: "Discover",
+    summary: "Understand the business, users and the real problem.",
     detail:
-      "We map how work happens today — approvals, exceptions, data sources — before proposing screens or architecture.",
+      "We map how work happens today, agree scope and priorities, and decide whether LoopC BCS, custom software or a combination is the right fit.",
   },
   {
     id: "design",
     num: "02",
     title: "Design",
-    summary: "Flows, UX and UI aligned to the business.",
+    summary: "Plan the architecture and design the experience.",
     detail:
-      "Wireframes and interfaces that match how people actually work, not generic admin templates.",
+      "Flows, wireframes and interface design for each role, plus the technical architecture, integrations and delivery plan.",
   },
   {
-    id: "development",
+    id: "develop",
     num: "03",
-    title: "Development",
-    summary: "Build the product with room to grow.",
+    title: "Develop",
+    summary: "Build, configure and test in short cycles.",
     detail:
-      "Web, mobile and backend against a shared model — modular where the business will change.",
+      "Web, mobile and backend development — or BCS configuration — with regular reviews and testing against real scenarios.",
   },
   {
-    id: "testing",
+    id: "deploy-support",
     num: "04",
-    title: "Testing",
-    summary: "Prove it works in real scenarios.",
+    title: "Deploy & Support",
+    summary: "Go live with a plan, then keep improving.",
     detail:
-      "Roles, devices and edge cases — especially the awkward Tuesday-morning path.",
-  },
-  {
-    id: "launch",
-    num: "05",
-    title: "Launch",
-    summary: "Go live with a clear handover.",
-    detail:
-      "Deployment, access, training and a go-live sequence your team can follow.",
-  },
-  {
-    id: "support",
-    num: "06",
-    title: "Support",
-    summary: "Stay on as the product evolves.",
-    detail:
-      "Fixes, improvements and the next features as the business changes.",
+      "Deployment, data migration, training and handover, followed by maintenance, monitoring and the next set of improvements.",
   },
 ];

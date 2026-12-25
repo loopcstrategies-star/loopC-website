@@ -10,7 +10,8 @@ import {
   sectionByKey,
 } from "@/lib/erp-api";
 import { getBreadcrumbSchema, pageMetadata, pageSeo } from "@/lib/seo";
-import { deliveryProcess } from "@/lib/process";
+import { fourStageProcess } from "@/lib/process";
+import { ButtonLink } from "@/components/ui/button";
 
 export const metadata: Metadata = pageMetadata({
   title: pageSeo.about.title,
@@ -71,7 +72,7 @@ export default async function AboutPage() {
   const storyCopy = storyParagraphs(story?.body, [
     "Businesses often operate across spreadsheets, disconnected tools, manual processes and multiple systems. We believe technology should simplify that complexity.",
     "Our approach is simple: understand the problem, design the right experience, build reliable technology and continue improving it as the business grows.",
-    "From a single ERP implementation to a complex custom platform, every engagement starts the same way — with a genuine understanding of how the work gets done today and what better would look like tomorrow.",
+    "From a LoopC BCS rollout to a complex custom platform, every engagement starts the same way — with a genuine understanding of how the work gets done today and what better would look like tomorrow.",
   ]);
 
   return (
@@ -118,16 +119,17 @@ export default async function AboutPage() {
             </p>
           </FadeIn>
           <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {deliveryProcess.map((step, i) => (
-              <FadeIn key={step.id} delay={i * 0.06}>
-                <li className="group flex flex-col rounded-2xl border border-slate-300 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-blue-400/70 hover:shadow-md">
-                  <p className="text-3xl font-bold text-[var(--primary)]">{step.num}</p>
-                  <p className="mt-2 font-semibold text-slate-950">{step.title}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{step.summary}</p>
-                </li>
-              </FadeIn>
+            {fourStageProcess.map((step) => (
+              <li key={step.id} className="flex flex-col rounded-xl border border-[var(--border)] bg-white p-5">
+                <p className="font-mono text-sm font-semibold text-[var(--primary-dark)]">{step.num}</p>
+                <p className="mt-2 font-semibold text-slate-950">{step.title}</p>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{step.summary}</p>
+              </li>
             ))}
           </ol>
+          <Link href="/process" className="mt-8 inline-block text-sm font-semibold text-[var(--primary-dark)] hover:underline">
+            See our full process →
+          </Link>
         </Container>
       </section>
 
@@ -163,18 +165,12 @@ export default async function AboutPage() {
               Tell us about your business challenge. We will help you find the right next step.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <Link
-                href="/contact"
-                className="btn-primary inline-flex rounded-xl bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)] px-6 py-3 text-sm font-semibold text-white transition hover:brightness-105"
-              >
+              <ButtonLink href="/contact?intent=project" size="lg" arrow>
                 Start a Project
-              </Link>
-              <Link
-                href="/erp"
-                className="inline-flex rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white transition hover:border-white/50 hover:bg-white/10"
-              >
-                Explore ERP
-              </Link>
+              </ButtonLink>
+              <ButtonLink href="/products/bcs" variant="outline-dark" size="lg">
+                Explore LoopC BCS
+              </ButtonLink>
             </div>
           </FadeIn>
         </Container>

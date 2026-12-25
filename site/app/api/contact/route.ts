@@ -17,6 +17,7 @@ const contactSchema = z.object({
   phone: z.string().trim().min(7).max(40),
   service: z.enum(serviceValues),
   budget: z.string().trim().max(40).optional().default(""),
+  businessSize: z.string().trim().max(40).optional().default(""),
   message: z.string().trim().min(10).max(4000),
   intent: z.string().trim().max(40).optional().default("project"),
   companyWebsite: z.string().max(200).optional().default(""),
@@ -92,6 +93,7 @@ async function forwardToErp(data: z.infer<typeof contactSchema>): Promise<boolea
         message: [
           data.message,
           data.budget ? `\n\nBudget: ${data.budget}` : "",
+          data.businessSize ? `\nTeam size: ${data.businessSize}` : "",
           data.intent ? `\nIntent: ${data.intent}` : "",
         ]
           .join("")
@@ -119,6 +121,7 @@ async function forwardToFormspreeFallback(
     phone: data.phone,
     service: data.service,
     budget: data.budget,
+    businessSize: data.businessSize,
     message: data.message,
     intent: data.intent,
     _subject: `[${siteConfig.brand}] ${data.service} from ${data.company}`,

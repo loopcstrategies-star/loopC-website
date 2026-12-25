@@ -1,25 +1,19 @@
 import type { Metadata } from "next";
 import {
-  ErpShowcaseSection,
-  WhyChooseUsSection,
-} from "@/components/home/erp-showcase-section";
-import { HomeFinalCta } from "@/components/home/home-final-cta";
-import { HomeHero } from "@/components/home/home-hero";
-import { HomePricingPreview } from "@/components/home/home-pricing-preview";
-import { IntroCardsSection } from "@/components/home/intro-cards-section";
-import { DigitalProductsSection } from "@/components/home/digital-products-section";
-import { ProcessSection } from "@/components/home/process-section";
-import { TechStripSection } from "@/components/home/tech-strip-section";
-import {
-  type ErpPlan,
-  type ErpWebsitePage,
-  asStringArray,
-  erpFetch,
-  sectionByKey,
-} from "@/lib/erp-api";
-import { getCustomSoftwareCta, getExploreErpCta } from "@/lib/navigation";
+  BcsModulesSection,
+  BcsShowcaseSection,
+  CapabilitiesSection,
+  CaseStudiesSection,
+  CustomDevelopmentSection,
+  FinalCtaSection,
+  HomeHero,
+  IndustriesSection,
+  ProcessSection,
+  WhyLoopcSection,
+} from "@/components/home/home-sections";
+import { ProductDemoSection } from "@/components/home/product-demo";
+import { type ErpWebsitePage, type ErpWebsiteSection, erpFetch, sectionByKey } from "@/lib/erp-api";
 import { pageMetadata, pageSeo } from "@/lib/seo";
-import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -31,52 +25,44 @@ export const metadata: Metadata = {
 };
 
 type SitePayload = {
-  site?: { siteName?: string | null; tagline?: string | null } | null;
   home?: ErpWebsitePage | null;
 };
 
-type PlansPayload = { plans: ErpPlan[] };
+/* Pre-BCS seed copy still stored in the CMS; treated as unset so the current positioning shows. */
+const LEGACY_SEED_TITLES = new Set([
+  "Build Better. Operate Smarter. Grow Faster.",
+  "Ready to build software that works the way your business does?",
+]);
+
+function editedSection(section: ErpWebsiteSection | undefined): ErpWebsiteSection | undefined {
+  if (!section?.title || LEGACY_SEED_TITLES.has(section.title.trim())) return undefined;
+  return section;
+}
 
 export default async function HomePage() {
-  const erpCta = getExploreErpCta();
-  const customCta = getCustomSoftwareCta();
-  const [siteData, plansData] = await Promise.all([
-    erpFetch<SitePayload>("/api/public/site"),
-    erpFetch<PlansPayload>("/api/public/plans"),
-  ]);
-
-  const hero = sectionByKey(siteData?.home?.sections, "hero");
-  const heroJson =
-    hero?.contentJson && typeof hero.contentJson === "object"
-      ? (hero.contentJson as Record<string, unknown>)
-      : {};
-
-  const secondaryCtaLabel =
-    typeof heroJson.secondaryCtaLabel === "string"
-      ? heroJson.secondaryCtaLabel
-      : erpCta.label;
-  const secondaryCtaHref =
-    typeof heroJson.secondaryCtaHref === "string" ? heroJson.secondaryCtaHref : erpCta.href;
+  const data = await erpFetch<SitePayload>("/api/public/site");
+  const hero = editedSection(sectionByKey(data?.home?.sections, "hero"));
+  const bcs = editedSection(sectionByKey(data?.home?.sections, "bcs"));
+  const cta = editedSection(sectionByKey(data?.home?.sections, "cta"));
 
   return (
-    <div>
+    <>
       <HomeHero
-        title={hero?.title || siteData?.site?.tagline || siteConfig.tagline}
-        subtitle={hero?.subtitle || siteConfig.supportingLine}
-        ctaLabel={hero?.ctaLabel || customCta.label}
-        ctaHref={hero?.ctaHref || customCta.href}
-        secondaryCtaLabel={secondaryCtaLabel}
-        secondaryCtaHref={secondaryCtaHref}
-        pills={asStringArray(heroJson.pills).length ? asStringArray(heroJson.pills) : undefined}
+        title={hero?.title ?? undefined}
+        subtitle={hero?.subtitle ?? undefined}
+        ctaLabel={hero?.ctaLabel ?? undefined}
+        ctaHref={hero?.ctaHref ?? undefined}
       />
-      <TechStripSection />
-      <IntroCardsSection />
-      <DigitalProductsSection />
-      <ErpShowcaseSection />
-      <WhyChooseUsSection />
+      <CapabilitiesSection />
+      <BcsShowcaseSection title={bcs?.title ?? undefined} description={bcs?.subtitle ?? undefined} />
+      <BcsModulesSection />
+      <CustomDevelopmentSection />
+      <IndustriesSection />
+      <ProductDemoSection />
+      <WhyLoopcSection />
       <ProcessSection />
-      <HomePricingPreview plans={plansData?.plans} />
-      <HomeFinalCta />
-    </div>
+      <CaseStudiesSection />
+      <FinalCtaSection title={cta?.title ?? undefined} description={cta?.subtitle ?? undefined} />
+    </>
   );
 }

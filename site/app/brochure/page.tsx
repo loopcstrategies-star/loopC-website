@@ -3,6 +3,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
 import { PrintButton } from "@/components/print-button";
 import { Container } from "@/components/ui/container";
+import { bcsModules, bcsProduct } from "@/lib/bcs";
 import { footerServiceLinks } from "@/lib/services";
 import { getBreadcrumbSchema, pageMetadata, pageSeo } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
@@ -36,7 +37,17 @@ export default function BrochurePage() {
         <p className="mt-4 text-lg text-slate-700">{siteConfig.tagline}</p>
         <p className="mt-4 text-slate-600">{siteConfig.description}</p>
 
-        <h2 className="type-h3 mt-10 font-semibold text-slate-950">What we build</h2>
+        <h2 className="type-h3 mt-10 font-semibold text-slate-950">{bcsProduct.name}</h2>
+        <p className="mt-3 text-slate-600">{bcsProduct.summary}</p>
+        <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+          {bcsModules.map((item) => (
+            <li key={item.slug} className="rounded-xl border border-slate-200 px-4 py-3 text-sm">
+              <span className="font-medium text-slate-900">{item.name}</span>
+            </li>
+          ))}
+        </ul>
+
+        <h2 className="type-h3 mt-10 font-semibold text-slate-950">Custom software we build</h2>
         <ul className="mt-4 grid gap-2 sm:grid-cols-2">
           {footerServiceLinks.map((item) => (
             <li key={item.href} className="rounded-xl border border-slate-200 px-4 py-3 text-sm">

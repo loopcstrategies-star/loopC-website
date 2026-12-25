@@ -6,13 +6,8 @@ import {
   footerProduct,
   footerServices,
 } from "@/lib/navigation";
-import {
-  getPublishedEmail,
-  getWhatsAppUrl,
-  isPublished,
-  siteConfig,
-  whatsappPrefill,
-} from "@/lib/site-config";
+import { getCompanyContact } from "@/lib/company";
+import { getWhatsAppUrl, isPublished, siteConfig, whatsappPrefill } from "@/lib/site-config";
 
 function SocialButton({
   href,
@@ -56,11 +51,9 @@ function FooterColumn({ title, links }: { title: string; links: { href: string; 
   );
 }
 
-export function SiteFooter() {
+export async function SiteFooter() {
   const year = new Date().getFullYear();
-  const email = getPublishedEmail();
-  const phone = isPublished(siteConfig.phoneDisplay) ? siteConfig.phoneDisplay : null;
-  const phoneTel = isPublished(siteConfig.phoneTel) ? siteConfig.phoneTel : null;
+  const { email, phone, phoneTel, address } = await getCompanyContact();
   const whatsapp = getWhatsAppUrl(whatsappPrefill);
   const linkedIn = isPublished(siteConfig.social.linkedIn) ? siteConfig.social.linkedIn : null;
   const x = isPublished(siteConfig.social.x) ? siteConfig.social.x : null;
@@ -68,9 +61,7 @@ export function SiteFooter() {
 
   return (
     <footer className="on-dark relative mt-auto overflow-hidden border-t border-white/10 bg-[var(--dark)] text-slate-300">
-      <div className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-blue-600/20 blur-3xl" />
-      <div className="pointer-events-none absolute -right-16 top-0 h-64 w-64 rounded-full bg-violet-600/15 blur-3xl" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-500/40 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#087bff]/40 to-transparent" />
       <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-16">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
@@ -78,7 +69,7 @@ export function SiteFooter() {
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
               {siteConfig.footerTagline}
             </p>
-            <p className="mt-4 text-sm font-medium text-blue-100/90">{siteConfig.location.display}</p>
+            <p className="mt-3 text-sm font-medium text-slate-200">{siteConfig.brandStatement}</p>
             <div className="mt-6 flex flex-wrap gap-2">
               {linkedIn ? (
                 <SocialButton href={linkedIn} label="LoopC on LinkedIn">
@@ -112,7 +103,7 @@ export function SiteFooter() {
           </div>
 
           <div className="lg:col-span-2">
-            <FooterColumn title="Product" links={footerProduct} />
+            <FooterColumn title="Products" links={footerProduct} />
           </div>
 
           <div className="lg:col-span-2">
@@ -127,22 +118,26 @@ export function SiteFooter() {
             <p className="type-label text-slate-400">Contact</p>
             <address className="mt-4 not-italic text-sm leading-relaxed text-slate-400">
               <span className="block text-slate-200">{siteConfig.legalName}</span>
-              <span className="mt-1 block">{siteConfig.location.display}</span>
+              <span className="mt-1 block">{address}</span>
             </address>
             <div className="mt-4 space-y-2 text-sm">
               {email ? (
                 <p>
-                  <a href={`mailto:${email}`} className="text-blue-400 hover:underline">
+                  <a href={`mailto:${email}`} className="text-[#5cc8ff] hover:underline">
                     {email}
                   </a>
                 </p>
-              ) : (
-                <p>
-                  <Link href="/contact?intent=expert" className="text-blue-400 hover:underline">
-                    Talk to an expert
-                  </Link>
-                </p>
-              )}
+              ) : null}
+              <p>
+                <Link href="/contact?intent=project" className="text-[#5cc8ff] hover:underline">
+                  Discuss your project
+                </Link>
+              </p>
+              <p>
+                <Link href="/contact?intent=support" className="text-slate-400 hover:text-white">
+                  Customer support
+                </Link>
+              </p>
               {phone && phoneTel ? (
                 <p>
                   <a href={`tel:${phoneTel}`} className="font-medium text-white hover:text-blue-300">

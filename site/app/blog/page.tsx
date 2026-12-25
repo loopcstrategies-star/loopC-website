@@ -29,7 +29,7 @@ export default async function BlogIndexPage() {
       <PageHero
         eyebrow="Insights"
         title="Blog & insights"
-        description="Practical notes on ERP, custom software and growing operations — from the LoopC team."
+        description="Practical notes on business software, custom development and growing operations — from the LoopC team."
       />
       <Container className="py-16 sm:py-20">
         {posts.length === 0 ? (

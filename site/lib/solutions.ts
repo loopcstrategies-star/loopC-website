@@ -4,92 +4,57 @@ export type Solution = {
   summary: string;
   href: string;
   points: string[];
+  kind: "product" | "service";
 };
 
 export const solutions: Solution[] = [
   {
-    slug: "loopc-erp",
-    title: "LoopC ERP",
+    slug: "loopc-bcs",
+    title: "LoopC BCS",
     summary:
-      "Run finance, invoicing, inventory, CRM, HR and operations from one connected workspace — web and mobile.",
-    href: "/erp",
-    points: [
-      "Modular subscription plans",
-      "Multi-tenant with role-based access",
-      "Web + mobile ready",
-      "Scales from small teams to enterprise",
-    ],
+      "Business Controlling System with ERP, accounting, sales and purchase, inventory, jewellery and analytics modules in one connected platform.",
+    href: "/products/bcs",
+    points: ["Modules share one set of data", "Editions that grow with you", "Users, roles and permissions"],
+    kind: "product",
+  },
+  {
+    slug: "jewellery-management",
+    title: "Jewellery business management",
+    summary: "The BCS Jewellery module: item records with metal, purity and weight, making charges, orders and tracking.",
+    href: "/industries/jewellery",
+    points: ["Metal, purity and weight", "Making charges", "Customer orders and item tracking"],
+    kind: "product",
+  },
+  {
+    slug: "bcs-customisation",
+    title: "BCS customisation",
+    summary: "Extend LoopC BCS with custom workflows, reports and integrations for your organisation.",
+    href: "/contact?intent=project&service=bcs",
+    points: ["Custom reports", "Workflow configuration", "Third-party integrations"],
+    kind: "service",
   },
   {
     slug: "custom-business-software",
     title: "Custom business software",
-    summary:
-      "When your workflow doesn't fit standard software, we design and build the system around your business.",
-    href: "/services/custom-software",
-    points: [
-      "Designed around your operations",
-      "Roles, permissions and audit trails",
-      "Room to grow without a rewrite",
-    ],
+    summary: "When your workflow doesn't fit standard software, we design and build the system around your business.",
+    href: "/services/custom-software-development",
+    points: ["Designed around your operations", "Roles, permissions and audit trails", "Room to grow without a rewrite"],
+    kind: "service",
   },
   {
-    slug: "web-applications",
-    title: "Web applications",
-    summary:
-      "Customer portals, internal tools, and SaaS platforms — designed, built and maintained as products.",
-    href: "/services/web-applications",
-    points: [
-      "Customer and employee experiences",
-      "Secure, scalable backends",
-      "Launch, then iterate",
-    ],
+    slug: "web-mobile",
+    title: "Web and mobile applications",
+    summary: "Customer portals, internal tools, SaaS platforms and Android and iOS apps — designed, built and maintained.",
+    href: "/services/web-application-development",
+    points: ["Customer and employee experiences", "Android and iOS", "Secure, scalable backends"],
+    kind: "service",
   },
   {
-    slug: "mobile-applications",
-    title: "Mobile applications",
-    summary:
-      "Android, iOS and cross-platform apps your customers and field teams actually use.",
-    href: "/services/mobile-app-development",
-    points: [
-      "Native and cross-platform options",
-      "Offline-capable field apps",
-      "Connected to your backend",
-    ],
-  },
-  {
-    slug: "automation",
-    title: "Business automation",
-    summary:
-      "Connect the tools you already pay for. Remove retyping. Keep people on the exceptions.",
-    href: "/services/business-automation",
-    points: [
-      "Process mapping before code",
-      "APIs, webhooks and payments",
-      "Clear ownership of integrations",
-    ],
-  },
-  {
-    slug: "dashboards",
-    title: "Dashboards & analytics",
-    summary:
-      "Live views of the numbers leadership actually uses — not a dump of every column in the database.",
-    href: "/services/dashboard-development",
-    points: [
-      "KPIs, filters and saved views",
-      "Connected to your real data",
-      "Built for daily use, not a demo",
-    ],
-  },
-  {
-    slug: "erp-customization",
-    title: "ERP customization",
-    summary:
-      "Extend LoopC ERP with custom modules, workflows and integrations tailored to your organization.",
-    href: "/contact?intent=expert&service=erp-customization",
-    points: [
-      "Custom modules and reports",
-      "Workflow configuration",
-      "Third-party integrations",
-    ],
+    slug: "automation-integration",
+    title: "Automation and integration",
+    summary: "Connect the tools you already use and remove repetitive manual work.",
+    href: "/services/automation",
+    points: ["Process mapping before code", "APIs, webhooks and payments", "Clear ownership of integrations"],
+    kind: "service",
   },
 ];

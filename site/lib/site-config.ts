@@ -4,29 +4,22 @@ export const siteConfig = {
   brand: "LoopC",
   name: "LoopC Business Strategies",
   legalName: "LoopC Business Strategies",
-  tagline: "Build Better. Operate Smarter. Grow Faster.",
+  tagline: "Technology that moves your business forward.",
+  brandStatement: "Business software. Enterprise solutions. Digital products.",
   description:
-    "We design and build powerful digital products for modern businesses — from web and mobile applications to scalable SaaS platforms and business software.",
+    "LoopC builds business software and digital products — LoopC BCS for business control, plus custom software, websites, web applications and mobile apps.",
   supportingLine:
-    "We design and build powerful digital products for modern businesses — from web and mobile applications to scalable SaaS platforms and business software.",
-  footerTagline:
-    "Technology built around the way your business works.",
+    "From powerful business management systems and industry-specific solutions to custom websites, web applications and mobile apps, LoopC helps businesses simplify operations and accelerate growth.",
+  footerTagline: "Technology that moves your business forward.",
   productionUrl: "https://www.loopcstrategies.com",
 
   positioning: {
-    eyebrow: "WEB • MOBILE • SAAS • ERP • CUSTOM SOFTWARE",
-    heroSupport:
-      "We design and build powerful digital products for modern businesses — from web and mobile applications to scalable SaaS platforms and business software.",
-    erpHeadline: "One Powerful ERP for Your Entire Business.",
-    erpCopy:
-      "Bring your business operations together with a powerful ERP platform designed to help teams manage their everyday operations from one connected system.",
-    customSoftwareHeadline: "Technology Built Around Your Business.",
-    customSoftwareCopy:
-      "Every business works differently. We create digital solutions around your workflows, your teams and your goals — helping you replace disconnected tools and manual processes with technology that works for your business.",
-    dualOfferingHeadline: "Digital Products We Build.",
-    finalCtaHeadline: "Ready to build software that works the way your business does?",
+    eyebrow: "Business software · Enterprise solutions · Digital products",
+    heroHeadline: "Software Solutions for Every Business. Built for What's Next.",
+    bcsHeadline: "One Business Platform. Greater Control.",
+    finalCtaHeadline: "Let's Build Something That Moves Your Business Forward.",
     finalCtaCopy:
-      "Start with LoopC ERP or tell us about your project. We'll help you find the right path.",
+      "Book a LoopC BCS demo or tell us about the software you want to build. We'll help you find the right path.",
   },
 
   location: {
@@ -114,82 +107,74 @@ export function getAddressLines(): string[] {
 export const whatsappPrefill =
   "Hello LoopC — I would like to discuss a software project.";
 
-export const erpModules = [
-  "Finance",
-  "Accounting",
-  "Inventory",
-  "CRM",
-  "HR",
-  "Sales",
-  "Purchasing",
-  "Reports",
-  "Business Management",
-  "Role-based Access",
-] as const;
-
-export const erpValueProps = [
+export const companyCapabilities = [
   {
-    title: "One Connected Platform",
-    description: "Finance, sales, inventory, customers and people — all connected from one system.",
+    title: "Business Software",
+    description: "Ready-made software for running sales, stock, accounts and reporting.",
+    icon: "layers",
+    href: "/products",
   },
   {
-    title: "Reduce Manual Work",
-    description: "Replace spreadsheets and disconnected tools with automated, integrated workflows.",
-  },
-  {
-    title: "Real-Time Business Visibility",
-    description: "Live dashboards and reports give you a clear picture of your business at any time.",
-  },
-  {
-    title: "Scale With Your Business",
-    description: "Start with what you need and expand your ERP capabilities as your business grows.",
-  },
-] as const;
-
-export const homeServices = [
-  {
-    title: "Web Applications",
-    description: "Custom web platforms designed for complex business workflows and scalable operations.",
-    icon: "browser",
-  },
-  {
-    title: "Mobile Applications",
-    description: "Modern mobile experiences for customers, employees and business operations.",
-    icon: "phone",
-  },
-  {
-    title: "SaaS Applications",
-    description: "Cloud-based software products designed for scalability and recurring business models.",
-    icon: "cloud",
-  },
-  {
-    title: "Business Dashboards",
-    description: "Interactive dashboards that turn business data into clear and useful decisions.",
-    icon: "chart",
+    title: "LoopC BCS & ERP",
+    description: "Business Controlling System with ERP, accounting, inventory and jewellery modules.",
+    icon: "erp",
+    href: "/products/bcs",
   },
   {
     title: "Custom Software",
-    description: "Software designed specifically around your company's processes and requirements.",
+    description: "Systems designed around workflows that off-the-shelf tools do not fit.",
+    icon: "workflow",
+    href: "/services/custom-software-development",
+  },
+  {
+    title: "Web Development",
+    description: "Websites and web applications that are fast, secure and easy to manage.",
+    icon: "browser",
+    href: "/services/web-development",
+  },
+  {
+    title: "Mobile Development",
+    description: "Android and iOS apps for customers, staff and field teams.",
+    icon: "phone",
+    href: "/services/mobile-app-development",
+  },
+  {
+    title: "Technology Services",
+    description: "Integrations, automation, implementation, maintenance and support.",
+    icon: "plug",
+    href: "/services/api-integration",
+  },
+] as const;
+
+export const whyLoopc = [
+  {
+    title: "Business-oriented software",
+    description: "We start from how your business runs — orders, stock, money and people — not from a technology wish list.",
+    icon: "analytics",
+  },
+  {
+    title: "Customisable solutions",
+    description: "Use LoopC BCS as it is, configure it, or extend it with custom development where your workflow differs.",
     icon: "gears",
   },
   {
-    title: "ERP & Business Systems",
-    description: "Connected business systems that help organizations manage their operations more efficiently.",
-    icon: "plug",
-  },
-  {
-    title: "UI/UX Design",
-    description: "Simple, intuitive and modern interfaces designed around real users.",
-    icon: "pencil",
-  },
-  {
-    title: "API & Integrations",
-    description: "Connect applications, services and business workflows through reliable APIs and integrations.",
+    title: "Integrated workflows",
+    description: "Sales, purchase, inventory and accounts share the same data, so teams stop re-entering information.",
     icon: "workflow",
   },
   {
-    title: "Automation",
-    description: "Reduce repetitive work and improve efficiency with intelligent business automation.",
-    icon: "shield",
+    title: "Modern technology",
+    description: "Current web and mobile frameworks, secure authentication and cloud deployment.",
+    icon: "code",
+  },
+  {
+    title: "Web and mobile expertise",
+    description: "One team for websites, web applications and Android and iOS apps.",
+    icon: "phone",
+  },
+  {
+    title: "Implementation and support",
+    description: "Setup, data migration, training and ongoing maintenance after go-live.",
+    icon: "support",
   },
 ] as const;

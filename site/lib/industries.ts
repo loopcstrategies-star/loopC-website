@@ -13,11 +13,56 @@ export type Industry = {
   faqs: { q: string; a: string }[];
   /** Alias-friendly field for detail template */
   problems?: string[];
-  erpModules?: string[];
+  /** LoopC BCS module slugs that fit this industry. */
+  bcsModules?: string[];
+  /** Whether LoopC serves this industry with ready-made BCS, custom development, or both. */
+  fit?: "bcs" | "custom" | "both";
   customSoftwareOpportunities?: string[];
 };
 
 export const industries: Industry[] = [
+  {
+    slug: "jewellery",
+    title: "Jewellery",
+    shortTitle: "Jewellery",
+    summary: "Jewellery business management inside LoopC BCS — items, metal, purity, weight and making charges.",
+    problem:
+      "Jewellery businesses track items by weight, purity and making charges, while customer orders, old-gold exchanges and stock move every day. Generic billing and inventory tools do not understand any of it.",
+    solution:
+      "LoopC BCS includes a dedicated Jewellery Business Management module. Item records carry metal, purity and weight; making charges are applied consistently; purchases, sales and customer orders connect to inventory and accounts.",
+    outcome:
+      "Owners see stock by metal and category, counter staff sell against accurate item records, and accounts reflect every jewellery transaction.",
+    challenges: [
+      "Item weight and purity recorded inconsistently",
+      "Making charges calculated by hand",
+      "Customer orders tracked in notebooks",
+      "Stock by metal and category hard to verify",
+    ],
+    capabilities: [
+      "Jewellery item records with metal, purity and weight",
+      "Making charges on sales",
+      "Jewellery purchases, sales and customer orders",
+      "Item tracking connected to inventory and accounts",
+    ],
+    workflows: [
+      "Purchase → item tagging → stock → sale",
+      "Customer order → making → delivery → payment",
+      "Daily sales → accounts → reports",
+    ],
+    relevantServices: ["custom-software-development", "mobile-app-development", "web-development"],
+    bcsModules: ["jewellery", "inventory", "sales-purchase", "accounting", "analytics"],
+    fit: "bcs",
+    faqs: [
+      {
+        q: "Is there a ready-made jewellery solution?",
+        a: "Yes. The Jewellery Business Management module of LoopC BCS is designed for jewellery retailers and wholesalers.",
+      },
+      {
+        q: "Can it be adapted to how our store works?",
+        a: "Yes. We configure BCS during implementation, and our development team can extend it where your workflow needs something specific.",
+      },
+    ],
+  },
   {
     slug: "trading",
     title: "Trading",
@@ -54,8 +99,8 @@ export const industries: Industry[] = [
     ],
     faqs: [
       {
-        q: "Do you sell a ready-made trading ERP?",
-        a: "We build software around how your trading business works. That can include inventory, orders, customers and dashboards — as a custom system, not a one-size product you have to squeeze into.",
+        q: "Is there ready-made software for trading businesses?",
+        a: "Yes. LoopC BCS covers sales and purchase, inventory, accounting and reporting for trading businesses. Where your desk works differently, we extend it or build around it.",
       },
       {
         q: "Can this connect to what we already use?",
@@ -190,7 +235,7 @@ export const industries: Industry[] = [
     faqs: [
       {
         q: "Is this a full manufacturing ERP?",
-        a: "We build the parts you will actually run. For some plants that is planning plus stores plus dispatch. For others it is a narrower workflow. We do not sell a unused 40-module suite.",
+        a: "We build the parts you will actually run. For some plants that is planning plus stores plus dispatch. For others it is a narrower workflow. We do not push a 40-module suite you will never use.",
       },
       {
         q: "Can this work alongside machines or existing tools?",
@@ -277,6 +322,7 @@ export const industries: Industry[] = [
       "custom-software",
       "ui-ux",
     ],
+    fit: "custom",
     faqs: [
       {
         q: "Is Coacher Max available for our centre?",
@@ -332,17 +378,106 @@ export const industries: Industry[] = [
         a: "Yes. Client-facing portals with the right permissions are a common part of this work.",
       },
     ],
+    fit: "custom",
+  },
+  {
+    slug: "healthcare",
+    title: "Healthcare",
+    shortTitle: "Healthcare",
+    summary: "Custom software for clinics and healthcare businesses — appointments, records workflows and patient communication.",
+    problem:
+      "Clinics and healthcare businesses juggle appointments, billing, inventory of consumables and patient follow-ups across paper registers and disconnected tools.",
+    solution:
+      "We build custom healthcare operations software — appointment booking, front-desk billing, consumables inventory and patient communication — designed around your clinic's workflow and privacy requirements.",
+    outcome:
+      "Front desk, clinicians and owners work from one schedule and one set of records, with patient data access controlled by role.",
+    challenges: [
+      "Appointment books that double-book or lose slots",
+      "Billing and consumables tracked separately",
+      "Patient reminders sent manually",
+      "Sensitive information shared too widely",
+    ],
+    capabilities: [
+      "Appointment and scheduling systems",
+      "Front-desk billing with BCS accounting",
+      "Consumables and pharmacy-style inventory",
+      "Role-based access to sensitive information",
+    ],
+    workflows: [
+      "Booking → reminder → visit → billing",
+      "Consumables purchase → stock → usage",
+      "Follow-up scheduling and communication",
+    ],
+    relevantServices: ["custom-software-development", "web-application-development", "mobile-app-development"],
+    bcsModules: ["accounting", "inventory", "analytics"],
+    fit: "custom",
+    faqs: [
+      {
+        q: "Do you offer a ready-made hospital system?",
+        a: "No. Healthcare work at LoopC is custom development. Where it helps, we connect it to BCS accounting and inventory.",
+      },
+      {
+        q: "How do you handle patient data?",
+        a: "Access is role-based and enforced on the server. Specific compliance requirements are agreed during discovery.",
+      },
+    ],
+  },
+  {
+    slug: "logistics",
+    title: "Logistics",
+    shortTitle: "Logistics",
+    summary: "Software for logistics operators who need shipments, vehicles and billing in one view.",
+    problem:
+      "Shipments, vehicle assignments, proof of delivery and billing are often updated by phone and spreadsheet, so customers and managers never have a current status.",
+    solution:
+      "We build logistics software — shipment tracking, dispatch boards, driver mobile apps and customer portals — and connect billing and accounts through LoopC BCS where it fits.",
+    outcome:
+      "Dispatch sees every shipment, drivers update status from their phones, and billing follows delivery automatically.",
+    challenges: [
+      "Shipment status updated by phone calls",
+      "Proof of delivery collected on paper",
+      "Billing delayed after delivery",
+      "No customer-facing tracking",
+    ],
+    capabilities: [
+      "Shipment and dispatch tracking",
+      "Driver mobile apps with proof of delivery",
+      "Customer tracking portals",
+      "Billing connected to BCS accounting",
+    ],
+    workflows: [
+      "Booking → dispatch → in transit → delivered → invoiced",
+      "Vehicle assignment and trip planning",
+      "Exception handling and customer updates",
+    ],
+    relevantServices: ["mobile-app-development", "web-application-development", "api-integration"],
+    bcsModules: ["sales-purchase", "accounting", "analytics"],
+    fit: "both",
+    faqs: [
+      {
+        q: "Can drivers use a mobile app?",
+        a: "Yes. Driver apps for Android and iOS are a common part of logistics projects, including offline-friendly status updates.",
+      },
+      {
+        q: "Does this connect to our accounting?",
+        a: "Yes. Billing can post to LoopC BCS accounting, or integrate with the accounting tool you already use.",
+      },
+    ],
   },
 ];
 
-const defaultErpModules = ["Accounting", "Invoicing", "Inventory", "Sales", "CRM", "Reports"];
+const defaultBcsModules = ["erp", "accounting", "sales-purchase", "inventory", "analytics"];
 
 export function getIndustryProblems(industry: Industry): string[] {
   return industry.problems ?? industry.challenges;
 }
 
-export function getIndustryErpModules(industry: Industry): string[] {
-  return industry.erpModules ?? defaultErpModules;
+export function getIndustryBcsModules(industry: Industry): string[] {
+  return industry.bcsModules ?? defaultBcsModules;
+}
+
+export function getIndustryFit(industry: Industry): "bcs" | "custom" | "both" {
+  return industry.fit ?? "both";
 }
 
 export function getIndustryCustomOpportunities(industry: Industry): string[] {
