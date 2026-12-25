@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand-logo";
 import { prisma } from "@/server/db";
 import { PricingTable } from "@/components/pricing/pricing-table";
 
@@ -15,9 +16,7 @@ export default async function PricingPage() {
   return (
     <div className="min-h-full">
       <header className="page-shell marketing-nav">
-        <Link href={marketingUrl} className="brand-mark">
-          LoopC ERP
-        </Link>
+        <BrandLogo href={marketingUrl} />
         <div className="flex items-center gap-4 text-sm">
           <Link href="/login" className="text-[var(--muted)] hover:text-[var(--ink)]">
             Log in

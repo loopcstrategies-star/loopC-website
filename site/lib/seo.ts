@@ -182,6 +182,8 @@ export function getOrganizationSchema() {
     name: siteConfig.legalName,
     legalName: siteConfig.legalName,
     url: getSiteUrl(),
+    logo: getAbsoluteUrl("/brand/loopc-logo-light-bg.png"),
+    image: getAbsoluteUrl("/brand/loopc-symbol.png"),
     description: siteConfig.description,
     areaServed: {
       "@type": "City",

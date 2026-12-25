@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand-logo";
 import { redirect } from "next/navigation";
 import { CheckoutForm } from "@/components/checkout/checkout-form";
 import { Card, CardTitle } from "@/components/ui/card";
@@ -60,9 +61,7 @@ export default async function CheckoutPage({
   return (
     <div className="flex min-h-full flex-col">
       <header className="page-shell marketing-nav">
-        <Link href="/" className="brand-mark">
-          LoopC ERP
-        </Link>
+        <BrandLogo href="/" />
       </header>
       <main className="page-shell flex flex-1 items-center justify-center py-12">
         <CheckoutForm

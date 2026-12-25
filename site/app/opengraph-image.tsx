@@ -1,11 +1,15 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
 export const alt = "LoopC Business Strategies";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  const logo = await readFile(join(process.cwd(), "public/brand/loopc-logo-dark-bg.png"));
+  const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
+
   return new ImageResponse(
     (
       <div
@@ -16,21 +20,13 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px",
-          background: "linear-gradient(135deg, #050b16 0%, #0b1224 48%, #134e4a 100%)",
+          background: "linear-gradient(135deg, #080D18 0%, #101827 60%, #0B2A5C 100%)",
           color: "#ffffff",
-          fontFamily: "Georgia, serif",
+          fontFamily: "sans-serif",
         }}
       >
-        <div
-          style={{
-            fontSize: 22,
-            letterSpacing: "0.18em",
-            textTransform: "uppercase",
-            opacity: 0.85,
-          }}
-        >
-          LoopC Business Strategies · OMR, Chennai
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={logoSrc} alt="" width={330} height={100} />
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 64, fontWeight: 700, lineHeight: 1.08, maxWidth: 980 }}>
             We build software around your business.
@@ -39,7 +35,7 @@ export default function OpenGraphImage() {
             Mobile apps. Websites. Web applications. Dashboards. Custom software.
           </div>
         </div>
-        <div style={{ fontSize: 22, opacity: 0.8 }}>Software development company · Chennai</div>
+        <div style={{ fontSize: 22, opacity: 0.8 }}>LoopC Business Strategies · OMR, Chennai</div>
       </div>
     ),
     { ...size },

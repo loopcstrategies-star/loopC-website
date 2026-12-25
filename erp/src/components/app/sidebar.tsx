@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand-logo";
 import { Badge, subscriptionTone } from "@/components/ui/badge";
 import { getExternalErpUrl } from "@/lib/external-erp";
 
@@ -28,9 +29,7 @@ export function AppSidebar({
   return (
     <aside className="flex h-full min-h-0 w-full flex-col border-r border-[var(--border)] bg-[var(--surface)] lg:w-64">
       <div className="border-b border-[var(--border)] p-4">
-        <Link href="/app" className="brand-mark text-lg">
-          LoopC Account
-        </Link>
+        <BrandLogo href="/app" label="Account" />
         <p className="mt-1 truncate text-sm text-[var(--muted)]">{companyName}</p>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           {subscriptionStatus && (

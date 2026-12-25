@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { BrandLogo } from "@/components/brand-logo";
 
 const MAIN = [{ href: "/admin", label: "Dashboard", icon: "dashboard" }];
 
@@ -89,9 +90,7 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 export function AdminSidebar() {
   return (
     <aside className="admin-sidebar flex h-full min-h-0 w-full shrink-0 flex-col border-r p-4 lg:w-60">
-      <Link href="/admin" className="font-[family-name:var(--font-display)] text-lg font-bold tracking-tight text-white">
-        LoopC Admin
-      </Link>
+      <BrandLogo href="/admin" background="dark" label="Admin" />
       <nav className="mt-6 flex-1 space-y-0.5 overflow-y-auto text-sm">
         {MAIN.map((l) => (
           <NavLink key={l.href} {...l} />
