@@ -105,8 +105,8 @@ export function CompaniesClient({ companies }: { companies: CompanyRow[] }) {
             <tr>
               <th className="py-2">Name</th>
               <th className="py-2">Contact</th>
-              <th className="py-2">ERP ID</th>
-              <th className="py-2">ERP access</th>
+              <th className="py-2">BCS ID</th>
+              <th className="py-2">BCS access</th>
               <th className="py-2">Members</th>
               <th className="py-2">Plan</th>
               <th className="py-2">Company</th>
@@ -141,7 +141,7 @@ export function CompaniesClient({ companies }: { companies: CompanyRow[] }) {
                         onChange={(e) => setDraft((d) => ({ ...d, address: e.target.value }))}
                       />
                       <Input
-                        placeholder="External ERP customer ID"
+                        placeholder="External BCS customer ID"
                         value={draft.externalErpCustomerId}
                         onChange={(e) =>
                           setDraft((d) => ({ ...d, externalErpCustomerId: e.target.value }))
