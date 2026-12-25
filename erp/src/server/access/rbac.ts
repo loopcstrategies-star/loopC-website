@@ -51,3 +51,13 @@ export async function assertPermission(
 
   return true;
 }
+
+/** Billing changes need `billing.manage`; company owners are always allowed. */
+export async function assertCanManageBilling(userId: string, companyId: string) {
+  const membership = await prisma.membership.findUnique({
+    where: { userId_companyId: { userId, companyId } },
+    select: { isOwner: true },
+  });
+  if (membership?.isOwner) return true;
+  return assertPermission(userId, companyId, "billing.manage");
+}

@@ -98,8 +98,15 @@ export const { auth, signIn, signOut, handlers } = NextAuth({
 
       if (trigger === "update" && session && typeof session === "object") {
         const companyId = (session as { companyId?: string | null }).companyId;
-        if (companyId !== undefined) {
-          t.companyId = companyId;
+        if (companyId === null) {
+          t.companyId = null;
+        } else if (typeof companyId === "string" && t.userId) {
+          // Only switch to a company the user actually belongs to.
+          const membership = await prisma.membership.findUnique({
+            where: { userId_companyId: { userId: t.userId, companyId } },
+            select: { id: true },
+          });
+          if (membership) t.companyId = companyId;
         }
       }
 

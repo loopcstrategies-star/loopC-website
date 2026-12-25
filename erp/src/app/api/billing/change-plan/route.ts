@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { BillingCycle } from "@prisma/client";
+import { assertCanManageBilling } from "@/server/access/rbac";
 import { requireSession } from "@/server/auth";
 import { BillingService } from "@/server/billing/service";
 import { handleRouteError, jsonError, jsonOk } from "@/lib/http";
@@ -17,6 +18,7 @@ export async function POST(req: Request) {
     if (!session.user.companyId) {
       return jsonError("Company required", 400, "COMPANY_REQUIRED");
     }
+    await assertCanManageBilling(session.user.id, session.user.companyId);
     const body = schema.parse(await req.json());
     const result = await BillingService.scheduleOrApplyPlanChange({
       companyId: session.user.companyId,
