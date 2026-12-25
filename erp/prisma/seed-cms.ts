@@ -70,7 +70,7 @@ async function main() {
       id: "default",
       siteName: "LoopC Business Strategies",
       tagline: "Technology that moves your business forward.",
-      email: "hello@loopcstrategies.com",
+      email: "business@loopcstrategies.com",
       address: "OMR, Chennai, Tamil Nadu, India",
       footerText: "© LoopC Business Strategies. Business software. Enterprise solutions. Digital products.",
       navJson: [

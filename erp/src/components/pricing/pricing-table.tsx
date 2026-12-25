@@ -85,7 +85,7 @@ export function PricingTable({ plans }: { plans: PricingPlan[] }) {
               </ul>
               <div className="mt-6">
                 {plan.isCustomPricing ? (
-                  <a href="mailto:sales@loopcstrategies.com">
+                  <a href="mailto:business@loopcstrategies.com">
                     <Button className="w-full" variant="secondary">
                       Contact Sales
                     </Button>

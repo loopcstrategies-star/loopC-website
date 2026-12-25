@@ -40,7 +40,7 @@ export default async function CheckoutPage({
             Custom plans are sold with sales-assisted pricing.
           </p>
           <div className="mt-6 flex justify-center gap-3">
-            <a href="mailto:sales@loopcstrategies.com">
+            <a href="mailto:business@loopcstrategies.com">
               <Button>Contact sales</Button>
             </a>
             <Link href="/pricing">

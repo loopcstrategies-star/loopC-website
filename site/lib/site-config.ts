@@ -36,7 +36,7 @@ export const siteConfig = {
    * Public contact. Leave empty until verified.
    * The UI and JSON-LD omit unpublished fields.
    */
-  contactEmail: "",
+  contactEmail: "business@loopcstrategies.com",
   salesEmail: "",
   whatsappE164: "",
   phoneDisplay: "",
