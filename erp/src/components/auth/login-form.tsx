@@ -38,7 +38,7 @@ export function LoginForm() {
 
   return (
     <Card className="w-full max-w-md">
-      <CardTitle>Log in to LoopC ERP</CardTitle>
+      <CardTitle>Log in to LoopC BCS</CardTitle>
       <p className="mt-1 text-sm text-[var(--muted)]">
         Use your work email and password.
       </p>

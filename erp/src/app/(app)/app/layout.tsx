@@ -47,7 +47,7 @@ export default async function AppLayout({
               rel="noopener noreferrer"
               className="text-sm font-medium text-[var(--accent)] hover:underline"
             >
-              Open ERP
+              Open LoopC BCS
             </a>
           ) : (
             <Link

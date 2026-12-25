@@ -74,31 +74,44 @@ export async function PATCH(
       });
 
       for (const [index, section] of body.sections.entries()) {
-        const data = {
-          key: section.key,
-          title: section.title ?? null,
-          subtitle: section.subtitle ?? null,
-          body: section.body ?? null,
-          ctaLabel: section.ctaLabel ?? null,
-          ctaHref: section.ctaHref ?? null,
-          imageUrl: section.imageUrl ?? null,
-          sortOrder: section.sortOrder ?? index,
-          isVisible: section.isVisible ?? true,
-          contentJson:
-            section.contentJson === undefined
-              ? undefined
-              : section.contentJson === null
-                ? Prisma.DbNull
-                : (section.contentJson as Prisma.InputJsonValue),
-        };
+        const contentJson =
+          section.contentJson === undefined
+            ? undefined
+            : section.contentJson === null
+              ? Prisma.DbNull
+              : (section.contentJson as Prisma.InputJsonValue);
         if (section.id) {
+          // Fields omitted by the editor are left unchanged so partial forms cannot wipe data.
           await prisma.websiteSection.updateMany({
             where: { id: section.id, pageId: id },
-            data,
+            data: {
+              key: section.key,
+              title: section.title,
+              subtitle: section.subtitle,
+              body: section.body,
+              ctaLabel: section.ctaLabel,
+              ctaHref: section.ctaHref,
+              imageUrl: section.imageUrl,
+              sortOrder: section.sortOrder ?? index,
+              isVisible: section.isVisible,
+              contentJson,
+            },
           });
         } else {
           await prisma.websiteSection.create({
-            data: { ...data, pageId: id },
+            data: {
+              pageId: id,
+              key: section.key,
+              title: section.title ?? null,
+              subtitle: section.subtitle ?? null,
+              body: section.body ?? null,
+              ctaLabel: section.ctaLabel ?? null,
+              ctaHref: section.ctaHref ?? null,
+              imageUrl: section.imageUrl ?? null,
+              sortOrder: section.sortOrder ?? index,
+              isVisible: section.isVisible ?? true,
+              contentJson,
+            },
           });
         }
       }

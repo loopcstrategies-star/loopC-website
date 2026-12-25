@@ -6,6 +6,12 @@ import { Pool } from "pg";
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 const prisma = new PrismaClient({ adapter: new PrismaPg(pool) });
 
+/*
+ * Starter website content for a fresh database.
+ * Create-only: existing rows are never overwritten or deleted, so re-running this
+ * script cannot undo edits made in Admin → Website.
+ */
+
 async function upsertPage(slug: string, title: string, sections: Array<{
   key: string;
   title?: string;
@@ -19,7 +25,7 @@ async function upsertPage(slug: string, title: string, sections: Array<{
   const page = await prisma.websitePage.upsert({
     where: { slug },
     create: { slug, title, status: "published" },
-    update: { title, status: "published" },
+    update: {},
   });
 
   for (const s of sections) {
@@ -37,16 +43,7 @@ async function upsertPage(slug: string, title: string, sections: Array<{
         contentJson: s.contentJson,
         isVisible: true,
       },
-      update: {
-        title: s.title,
-        subtitle: s.subtitle,
-        body: s.body,
-        ctaLabel: s.ctaLabel,
-        ctaHref: s.ctaHref,
-        sortOrder: s.sortOrder ?? 0,
-        contentJson: s.contentJson,
-        isVisible: true,
-      },
+      update: {},
     });
   }
 
@@ -60,10 +57,7 @@ async function upsertPage(slug: string, title: string, sections: Array<{
         sections[0]?.subtitle || sections[0]?.body || sections[0]?.title || title,
       robots: "index,follow",
     },
-    update: {
-      pageId: page.id,
-      title: `${title} | LoopC Business Strategies`,
-    },
+    update: {},
   });
 
   return page;
@@ -75,45 +69,41 @@ async function main() {
     create: {
       id: "default",
       siteName: "LoopC Business Strategies",
-      tagline: "Build Better. Operate Smarter. Grow Faster.",
+      tagline: "Technology that moves your business forward.",
       email: "hello@loopcstrategies.com",
       address: "OMR, Chennai, Tamil Nadu, India",
-      footerText: "© LoopC Business Strategies. Technology built around the way your business works.",
+      footerText: "© LoopC Business Strategies. Business software. Enterprise solutions. Digital products.",
       navJson: [
-        { href: "/about", label: "About" },
+        { href: "/products/bcs", label: "LoopC BCS" },
         { href: "/services", label: "Services" },
-        { href: "/erp", label: "ERP" },
+        { href: "/about", label: "About" },
         { href: "/pricing", label: "Pricing" },
         { href: "/contact", label: "Contact" },
       ],
     },
-    update: {
-      tagline: "Build Better. Operate Smarter. Grow Faster.",
-      footerText: "© LoopC Business Strategies. Technology built around the way your business works.",
-    },
+    update: {},
   });
 
   await upsertPage("home", "Home", [
     {
       key: "hero",
-      title: "Build Better. Operate Smarter. Grow Faster.",
+      title: "Software Solutions for Every Business. Built for What's Next.",
       subtitle:
-        "We design and build powerful digital products for modern businesses — from web and mobile applications to scalable SaaS platforms and business software.",
-      ctaLabel: "Start a Project",
-      ctaHref: "/contact?service=custom-software",
+        "From powerful business management systems and industry-specific solutions to custom websites, web applications and mobile apps, LoopC helps businesses simplify operations and accelerate growth.",
+      ctaLabel: "Explore LoopC BCS",
+      ctaHref: "/products/bcs",
       sortOrder: 1,
       contentJson: {
-        secondaryCtaLabel: "Explore ERP",
-        secondaryCtaHref: "/erp",
-        pills: ["Web apps", "Mobile apps", "SaaS", "ERP", "Dashboards", "APIs"],
+        secondaryCtaLabel: "Build Your Software",
+        secondaryCtaHref: "/services",
       },
     },
     {
       key: "cta",
-      title: "Ready to build software that works the way your business does?",
-      subtitle: "Start with LoopC ERP or tell us about your project. We will help you find the right path.",
-      ctaLabel: "Get Started",
-      ctaHref: "/contact",
+      title: "Let's Build Something That Moves Your Business Forward.",
+      subtitle: "Book a LoopC BCS demo or tell us about the software you want to build. We'll help you find the right path.",
+      ctaLabel: "Discuss Your Project",
+      ctaHref: "/contact?intent=project",
       sortOrder: 90,
     },
   ]);
@@ -136,9 +126,9 @@ async function main() {
   await upsertPage("solutions", "Solutions", [
     {
       key: "hero",
-      title: "Software solutions for growing businesses.",
+      title: "Ready-made software, custom development, or both.",
       subtitle:
-        "LoopC ERP for connected operations — or custom software when your workflow needs something built around it.",
+        "Start with LoopC BCS when your needs match a business platform. Choose custom development when your workflow needs something built around it.",
       sortOrder: 1,
     },
   ]);
@@ -146,43 +136,22 @@ async function main() {
   await upsertPage("industries", "Industries", [
     {
       key: "hero",
-      title: "Technology that understands the business behind it.",
+      title: "Software shaped by how your industry works.",
       subtitle:
-        "We design software around how these operations run. These pages describe the problems we solve — not a claim that we are the only specialist in the vertical.",
+        "Each industry page shows what is ready-made in LoopC BCS and where we build custom software instead.",
       sortOrder: 1,
     },
   ]);
 
-  await upsertPage("erp", "ERP", [
+  // Slug "erp" is kept for compatibility; it feeds the intro of /products/bcs.
+  await upsertPage("erp", "LoopC BCS", [
     {
       key: "intro",
-      title: "One Powerful ERP for Your Entire Business",
-      subtitle: "Bring your business operations together with a powerful ERP platform designed to help teams manage their everyday operations from one connected system.",
-      ctaLabel: "View Pricing",
-      ctaHref: "/pricing",
-      sortOrder: 1,
-      contentJson: {
-        modules: [
-          "Finance",
-          "Accounting",
-          "Inventory",
-          "CRM",
-          "HR",
-          "Sales",
-          "Purchasing",
-          "Reports",
-          "Business Management",
-          "Role-based Access",
-        ],
-      },
-    },
-  ]);
-
-  await upsertPage("features", "Features", [
-    {
-      key: "intro",
-      title: "ERP features that match your plan",
-      subtitle: "Modules unlock from your subscription — enforced on the server.",
+      title: "Complete Business Visibility. Better Business Control.",
+      subtitle:
+        "LoopC BCS (Business Controlling System) brings ERP, accounting, sales and purchase, inventory, jewellery business management and analytics together in one connected platform.",
+      ctaLabel: "Book a BCS Demo",
+      ctaHref: "/contact?intent=demo&service=bcs",
       sortOrder: 1,
     },
   ]);
@@ -190,63 +159,53 @@ async function main() {
   const services = [
     {
       slug: "web-applications",
-      name: "Web Applications",
-      summary: "Custom web platforms designed for complex business workflows and scalable operations.",
+      name: "Web Application Development",
+      summary: "Custom portals, customer systems and operational applications built around your workflows.",
       description: "Build scalable and high-performance web applications designed for your customers, teams and business operations.",
       sortOrder: 1,
-      ctaHref: "/contact?service=web-application",
+      ctaHref: "/contact?intent=project&service=web-application",
       ctaLabel: "Start a web project",
-      featuresJson: ["Corporate websites", "Web applications", "SaaS platforms", "Customer portals", "Admin dashboards"],
+      featuresJson: ["Customer portals", "Internal tools", "Admin dashboards", "Role-based access"],
     },
     {
       slug: "mobile-applications",
-      name: "Mobile Applications",
-      summary: "Modern mobile experiences for customers, employees and business operations.",
+      name: "Mobile App Development",
+      summary: "Android and iOS apps for customers, staff and field teams.",
       description: "Create modern mobile experiences that connect your customers, employees and business processes.",
       sortOrder: 2,
-      ctaHref: "/contact?service=mobile-app",
+      ctaHref: "/contact?intent=project&service=mobile-app",
       ctaLabel: "Build a mobile app",
       featuresJson: ["Android", "iOS", "Cross-platform apps", "Business apps", "Customer apps"],
     },
     {
       slug: "saas-applications",
-      name: "SaaS Applications",
-      summary: "Cloud-based software products designed for scalability and recurring business models.",
+      name: "SaaS Development",
+      summary: "Multi-tenant software products with subscriptions, roles and reporting.",
       description: "Multi-tenant SaaS architecture with subscription billing, user management and scalable cloud infrastructure.",
       sortOrder: 3,
-      ctaHref: "/contact?service=saas",
+      ctaHref: "/contact?intent=project&service=saas",
       ctaLabel: "Build a SaaS product",
       featuresJson: ["Multi-tenant architecture", "Subscription billing", "User management", "Scalable infrastructure"],
     },
     {
       slug: "business-dashboards",
-      name: "Business Dashboards",
-      summary: "Interactive dashboards that turn business data into clear and useful decisions.",
-      description: "Real-time operational dashboards and analytics platforms built for business decision-making.",
+      name: "Dashboard Development",
+      summary: "Interactive dashboards that turn business data into clear decisions.",
+      description: "Operational dashboards and analytics built for business decision-making.",
       sortOrder: 4,
-      ctaHref: "/contact",
+      ctaHref: "/contact?intent=project&service=dashboard",
       ctaLabel: "Build a dashboard",
-      featuresJson: ["Real-time data", "Interactive charts", "Custom KPIs", "Mobile-ready"],
+      featuresJson: ["Live data", "Interactive charts", "Custom KPIs", "Mobile-ready"],
     },
     {
       slug: "custom-software",
-      name: "Custom Software",
+      name: "Custom Software Development",
       summary: "Software designed specifically around your company's processes and requirements.",
-      description: "Build software specifically around your business workflows instead of forcing your business into generic software.",
+      description: "Build software around your business workflows instead of forcing your business into generic software.",
       sortOrder: 5,
-      ctaHref: "/contact?service=custom-software",
+      ctaHref: "/contact?intent=project&service=custom-software",
       ctaLabel: "Discuss your requirements",
       featuresJson: ["Business management systems", "Internal tools", "Workflow systems", "Operations platforms"],
-    },
-    {
-      slug: "erp-solutions",
-      name: "ERP & Business Systems",
-      summary: "Connected business systems that help organizations manage their operations more efficiently.",
-      description: "LoopC ERP brings finance, inventory, CRM, HR and reporting into one connected system.",
-      sortOrder: 6,
-      ctaHref: "/erp",
-      ctaLabel: "Explore LoopC ERP",
-      featuresJson: ["Finance & accounting", "Inventory & sales", "CRM & HR", "Reports & analytics"],
     },
     {
       slug: "ui-ux-design",
@@ -254,27 +213,27 @@ async function main() {
       summary: "Simple, intuitive and modern interfaces designed around real users.",
       description: "Design intuitive digital experiences that make complex products simple to understand and easy to use.",
       sortOrder: 7,
-      ctaHref: "/contact?service=ui-ux",
+      ctaHref: "/contact?intent=project&service=ui-ux",
       ctaLabel: "Start with design",
       featuresJson: ["User research", "Wireframes", "UI design", "Design systems", "Prototypes"],
     },
     {
       slug: "api-integrations",
-      name: "API & Integrations",
-      summary: "Connect applications, services and business workflows through reliable APIs and integrations.",
+      name: "API Integration",
+      summary: "Connect applications, services and business workflows through reliable APIs.",
       description: "Connect your applications, services and business workflows with reliable APIs and integrations.",
       sortOrder: 8,
-      ctaHref: "/contact?service=automation",
+      ctaHref: "/contact?intent=project&service=integration",
       ctaLabel: "Discuss integrations",
-      featuresJson: ["REST APIs", "Payment integrations", "CRM integrations", "ERP integrations", "Data sync"],
+      featuresJson: ["REST APIs", "Payment integrations", "CRM integrations", "Data sync"],
     },
     {
       slug: "automation",
-      name: "Automation",
-      summary: "Reduce repetitive work and improve efficiency with intelligent business automation.",
-      description: "Reduce repetitive manual work and improve operational efficiency through intelligent digital workflows.",
+      name: "Business Automation",
+      summary: "Reduce repetitive work and improve efficiency with business automation.",
+      description: "Reduce repetitive manual work and improve operational efficiency through digital workflows.",
       sortOrder: 9,
-      ctaHref: "/contact?service=automation",
+      ctaHref: "/contact?intent=project&service=automation",
       ctaLabel: "Automate your workflows",
       featuresJson: ["Workflow automation", "Document processing", "Scheduled jobs", "Business process integration"],
     },
@@ -284,91 +243,40 @@ async function main() {
     await prisma.cmsService.upsert({
       where: { slug: svc.slug },
       create: { ...svc, isActive: true },
-      update: { ...svc, isActive: true },
+      update: {},
     });
   }
 
-  const cat = await prisma.blogCategory.upsert({
-    where: { slug: "product" },
-    create: { slug: "product", name: "Product" },
-    update: {},
-  });
-
-  await prisma.blogPost.upsert({
-    where: { slug: "why-subscription-erp" },
-    create: {
-      slug: "why-subscription-erp",
-      title: "Why businesses are moving to subscription ERP",
-      excerpt: "Predictable pricing, faster onboarding, and modules that match how you work.",
-      content:
-        "Traditional ERP licenses often force businesses into packages they do not need. A subscription ERP lets you start with core finance and unlock inventory, CRM or HR when you are ready — with billing that stays transparent.",
-      authorName: "LoopC Team",
-      categoryId: cat.id,
-      isPublished: true,
-      publishedAt: new Date(),
-      seoTitle: "Why subscription ERP | LoopC",
-      seoDescription: "How SaaS ERP helps mid-market teams grow without shelf-ware.",
-    },
-    update: { isPublished: true, publishedAt: new Date() },
-  });
-
-  const faqs = [
-    {
-      question: "What is LoopC ERP?",
-      answer: "LoopC ERP is a complete business management platform that brings finance, accounting, inventory, sales, CRM, HR, payroll and reporting into one connected system. It is available via subscription plans.",
-    },
-    {
-      question: "How do I get access to LoopC ERP?",
-      answer: "Choose a plan on our Pricing page, complete signup, and pay via our secure payment gateway. Once payment is confirmed, your ERP workspace is activated immediately.",
-    },
-    {
-      question: "Can I change my plan later?",
-      answer: "Yes. You can upgrade immediately (prorated) or schedule a downgrade for the next billing cycle. Contact support or manage from your billing settings.",
-    },
-    {
-      question: "Is there a free trial?",
-      answer: "Yes. Eligible plans include a free trial period. You will only be charged at the end of the trial if you choose to continue.",
-    },
-    {
-      question: "Do you build custom software too?",
-      answer: "Yes. Besides LoopC ERP, we design and build custom web applications, mobile apps, SaaS products, dashboards and automation systems. Contact us to discuss your project.",
-    },
-    {
-      question: "What payment methods are accepted?",
-      answer: "We accept all major cards and UPI through our secure payment gateway (Razorpay). Payments are processed in INR.",
-    },
-    {
-      question: "Is my business data secure?",
-      answer: "Yes. Each company's data is fully isolated in a multi-tenant architecture. Access is controlled by role-based permissions, and all data is stored in a secure cloud database.",
-    },
-  ];
-
-  await prisma.faqItem.deleteMany({ where: { pageSlug: "faq" } });
-  await prisma.faqItem.createMany({
-    data: faqs.map((f, i) => ({
-      ...f,
-      pageSlug: "faq",
-      sortOrder: i + 1,
-      isActive: true,
-    })),
-  });
-
-  await prisma.testimonial.deleteMany({});
-  await prisma.testimonial.createMany({
-    data: [
+  const faqCount = await prisma.faqItem.count({ where: { pageSlug: "faq" } });
+  if (faqCount === 0) {
+    const faqs = [
       {
-        quote: "LoopC understood our workflow before writing a line of code.",
-        authorName: "Operations lead",
-        authorRole: "Customer (demo)",
-        companyName: "Demo quote — replace from Admin",
-        rating: 5,
-        isActive: true,
-        sortOrder: 1,
+        question: "How do I get access to LoopC BCS?",
+        answer: "Choose a plan on our Pricing page, complete signup, and pay via our secure payment gateway. Once payment is confirmed, your LoopC BCS access is activated.",
       },
-    ],
-  });
+      {
+        question: "Can I change my plan later?",
+        answer: "Yes. You can upgrade immediately (prorated) or schedule a downgrade for the next billing cycle. Contact support or manage from your billing settings.",
+      },
+      {
+        question: "Is there a free trial?",
+        answer: "Eligible plans include a free trial period. You will only be charged at the end of the trial if you choose to continue.",
+      },
+      {
+        question: "What payment methods are accepted?",
+        answer: "We accept major cards and UPI through our secure payment gateway (Razorpay). Payments are processed in INR.",
+      },
+      {
+        question: "Is my business data secure?",
+        answer: "Each company's data is isolated, access is controlled by role-based permissions, and data is stored in a secure cloud database.",
+      },
+    ];
+    await prisma.faqItem.createMany({
+      data: faqs.map((f, i) => ({ ...f, pageSlug: "faq", sortOrder: i + 1, isActive: true })),
+    });
+  }
 
-  // Catalog of entitlements for the external ERP product (not in-app routes)
+  // Entitlement keys used by plans for the LoopC BCS application.
   const modules = [
     { key: "accounting", name: "Accounting", path: "external:accounting" },
     { key: "invoicing", name: "Invoicing", path: "external:invoicing" },
@@ -384,7 +292,7 @@ async function main() {
     await prisma.erpModule.upsert({
       where: { key: m.key },
       create: { ...m, sortOrder: i + 1, isActive: true },
-      update: { ...m, isActive: true },
+      update: {},
     });
   }
 
@@ -396,12 +304,10 @@ async function main() {
       bodyHtml:
         "<p>A new contact enquiry was submitted on the marketing website.</p><p>Review it in Admin → Website CMS → Contacts.</p>",
     },
-    update: {
-      subject: "New LoopC website enquiry",
-    },
+    update: {},
   });
 
-  console.log("CMS seed complete (demo website content).");
+  console.log("CMS seed complete (create-only; existing content untouched).");
 }
 
 main()

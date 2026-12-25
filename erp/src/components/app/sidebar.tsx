@@ -63,7 +63,7 @@ export function AppSidebar({
               rel="noopener noreferrer"
               className="mt-1 block rounded-md px-3 py-2 font-medium text-[var(--accent)] hover:bg-[var(--surface-2)]"
             >
-              Open ERP →
+              Open LoopC BCS →
             </a>
           ) : (
             <Link
@@ -75,9 +75,9 @@ export function AppSidebar({
           )}
           <p className="mt-1 px-3 text-xs text-[var(--muted)]">
             {accessReady && erpUrl
-              ? "Opens the existing LoopC ERP product (separate from this portal)."
+              ? "Opens the LoopC BCS application in a new tab."
               : accessReady
-                ? "ERP product URL is not configured. Set ERP_APP_URL / NEXT_PUBLIC_ERP_APP_URL."
+                ? "The LoopC BCS application link is not configured yet. Contact support."
                 : "Activate a subscription to unlock product access."}
           </p>
         </div>

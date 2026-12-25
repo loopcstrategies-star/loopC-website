@@ -35,13 +35,13 @@ export default async function AccountPortalPage() {
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Account</h1>
           <p className="mt-1 text-[var(--muted)]">
-            Manage your subscription and billing. Open ERP launches the separate product.
+            Manage your subscription and billing. Open LoopC BCS launches the application.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           {canOpenErp ? (
             <a href={erpUrl!} target="_blank" rel="noopener noreferrer">
-              <Button>Open ERP</Button>
+              <Button>Open LoopC BCS</Button>
             </a>
           ) : (
             <Link href="/pricing">
@@ -56,14 +56,13 @@ export default async function AccountPortalPage() {
 
       <Card className="border-[var(--accent)]/25 bg-[var(--accent-soft)]/40">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <CardTitle>ERP Access</CardTitle>
+          <CardTitle>LoopC BCS access</CardTitle>
           <Badge tone={canOpenErp ? "success" : "neutral"}>
             {canOpenErp ? "Ready" : accessReady ? "URL missing" : "Disabled"}
           </Badge>
         </div>
         <p className="mt-2 text-sm text-[var(--muted)]">
-          This portal sells and manages subscriptions. The ERP application itself is a separate
-          product.
+          This portal manages your subscription. The LoopC BCS application opens separately.
         </p>
         <dl className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
           <div>
@@ -84,12 +83,12 @@ export default async function AccountPortalPage() {
             rel="noopener noreferrer"
             className="mt-4 inline-flex text-sm font-semibold text-[var(--accent)] hover:underline"
           >
-            Open existing ERP →
+            Open LoopC BCS →
           </a>
         ) : (
           <p className="mt-4 text-sm text-[var(--muted)]">
             {accessReady
-              ? "Subscription is active, but the external ERP URL is not configured."
+              ? "Subscription is active, but the LoopC BCS application link is not configured yet. Contact support."
               : "Activate a subscription to unlock product access."}
           </p>
         )}

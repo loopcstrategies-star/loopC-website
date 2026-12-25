@@ -37,7 +37,7 @@ export default function CheckoutSuccessPage() {
         const s = data.status as string | null;
         setStatus(s ?? "none");
         if (s === "ACTIVE" || s === "TRIAL") {
-          setMessage(`Subscription is ${s}. You can open the ERP product.`);
+          setMessage(`Subscription is ${s}. You can open LoopC BCS.`);
           return;
         }
         if (attempts < 20) {
@@ -67,7 +67,7 @@ export default function CheckoutSuccessPage() {
         <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-center">
           {ready && erpUrl ? (
             <a href={erpUrl} target="_blank" rel="noopener noreferrer">
-              <Button className="w-full sm:w-auto">Open ERP</Button>
+              <Button className="w-full sm:w-auto">Open LoopC BCS</Button>
             </a>
           ) : null}
           <Link href={ready ? "/app" : "/app/billing"}>

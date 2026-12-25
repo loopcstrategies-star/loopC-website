@@ -15,7 +15,7 @@ export default async function AdminPlansPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">ERP Plans</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">LoopC BCS Plans</h1>
         <p className="mt-1 text-sm text-[var(--muted)]">
           Prices and features shown on the public website come from this list.
         </p>

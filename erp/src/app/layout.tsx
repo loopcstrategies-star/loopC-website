@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "LoopC | ERP SaaS",
-  description: "LoopC ERP — business software for growing companies.",
+  title: "LoopC BCS | Customer Portal",
+  description: "LoopC BCS — Business Controlling System. Manage your subscription, billing and team.",
 };
 
 export const viewport = {

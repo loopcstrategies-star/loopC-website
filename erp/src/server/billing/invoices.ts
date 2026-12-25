@@ -99,7 +99,7 @@ export async function generateInvoicePdfBuffer(invoiceId: string): Promise<Buffe
     doc.on("end", () => resolve(Buffer.concat(chunks)));
     doc.on("error", reject);
 
-    doc.fontSize(20).text("LoopC ERP", { continued: false });
+    doc.fontSize(20).text("LoopC BCS", { continued: false });
     doc.moveDown(0.5);
     doc.fontSize(14).text("Tax Invoice");
     doc.moveDown();

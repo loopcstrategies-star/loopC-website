@@ -13,13 +13,14 @@ export default async function AdminErpProductPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">ERP Product Page</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">LoopC BCS Product Page</h1>
         <p className="mt-1 text-sm text-[var(--muted)]">
-          Edit marketing content for the ERP product page. This controls the copy on the public /erp route.
-          Do not add actual ERP business logic here — this is marketing content only.
+          Edit the intro copy for the public /products/bcs page (the old /erp URL redirects there). The
+          &quot;intro&quot; section sets the headline and summary; module details are maintained in the site code.
+          This is marketing content only.
         </p>
       </div>
-      <PageEditorClient page={page} pageLabel="ERP Product" />
+      <PageEditorClient page={page} pageLabel="LoopC BCS Product" />
     </div>
   );
 }

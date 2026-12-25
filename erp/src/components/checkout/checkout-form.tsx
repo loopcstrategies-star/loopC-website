@@ -118,7 +118,7 @@ export function CheckoutForm({
         key: data.order.keyId,
         amount: data.order.amount,
         currency: data.order.currency,
-        name: "LoopC ERP",
+        name: "LoopC BCS",
         description: `${planName} (${billingCycle.toLowerCase()})`,
         order_id: data.order.orderId,
         async handler(response: {
