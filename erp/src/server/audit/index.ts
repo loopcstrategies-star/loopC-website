@@ -1,1 +1,0 @@
-export { writeAuditLog } from "./write";
