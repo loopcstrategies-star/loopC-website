@@ -2,7 +2,7 @@
 
 Next.js 16 (App Router) marketing site for LoopC Business Strategies (OMR, Chennai).
 
-This app is **marketing only**. Signup, checkout, billing and Super Admin live in the portal app (`erp/` in this monorepo). The LoopC ERP product is a separate external application.
+This app is **marketing only**. Signup, checkout, billing, Website CMS, and Super Admin live in the separate [`loopcstrategies-star/loopc-admin`](https://github.com/loopcstrategies-star/loopc-admin) repository. The LoopC BCS product is a separate external application.
 
 ## Local development
 

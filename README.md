@@ -1,74 +1,58 @@
-# LoopC Business Strategies
+# LoopC Business Strategies — Public Website
 
-Monorepo for the **public marketing website**, **SaaS sales / billing portal**, and **Super Admin** — not the ERP product itself.
+Repository for the **public marketing website** (`www.loopcstrategies.com`) of LoopC Business Strategies.
 
-The LoopC ERP application is a **separate project**. This repo sells and provisions access to it via subscription entitlements and a configurable `ERP_APP_URL`.
+The **Admin Control Panel, BCS Customer Portal, Billing & Website CMS** live in a **separate private repository**: [`loopcstrategies-star/loopc-admin`](https://github.com/loopcstrategies-star/loopc-admin) (deployed at `https://loopc-admin.vercel.app`).
 
-| App | Local | Path | Purpose |
+The LoopC BCS application itself is also a separate external deployment (`ERP_APP_URL`).
+
+| App | Local | Repo / Path | Purpose |
 |---|---|---|---|
-| Marketing | http://localhost:3000 | [`site/`](site/) | Public website (`www.loopcstrategies.com`) |
-| Portal + Admin | http://localhost:3001 | [`erp/`](erp/) | Signup, checkout, customer account portal, Super Admin `/admin` |
-| Postgres | localhost:5433 | Docker Compose in `erp/` | Portal database |
-| External ERP | `ERP_APP_URL` | Separate deploy | Real product customers open after subscribe |
+| Marketing | http://localhost:3000 | [`site/`](site/) (this repo) | Public website (`www.loopcstrategies.com`) |
+| Portal + Admin + CMS | http://localhost:3001 | [`loopcstrategies-star/loopc-admin`](https://github.com/loopcstrategies-star/loopc-admin) | Signup, checkout, customer account portal, Super Admin `/admin`, Website CMS |
+| Postgres | Railway (`loopc-admin`) | Separate Railway project | Portal & CMS database |
+| External BCS | `ERP_APP_URL` | Separate deploy | Product customers open after subscribing |
 
 ## Architecture
 
 ```
-www.loopcstrategies.com (site/)  --api/public/*-->  portal (erp/ :3001)  -->  Postgres
-        |                                              ^
-   pricing / contact                            Super Admin /admin
-        |                                         (admin.loopcstrategies.com)
+www.loopcstrategies.com (site/)  --api/public/*-->  loopc-admin (:3001)  -->  Postgres (Railway)
+        |                                                  ^
+   pricing / contact                                Super Admin /admin
+        |                                           (loopc-admin.vercel.app)
         +---- signup?plan= ---> checkout --> webhook --> Subscription ACTIVE
                                                               |
                                                               v
                                                      ERP_APP_URL (external product)
 ```
 
-**Separation rule:** This repo sells and manages access to LoopC ERP. It does **not** implement CRM, accounting, inventory, HR, payroll, or other ERP business modules. Those live only in the external ERP application.
-
-Customer `/app` in this repo is an **account / billing portal**, not the ERP product.
-
 ## Quick start
-
-```bash
-# Portal + database
-cd erp
-docker compose up -d
-cp env.example .env         # AUTH_SECRET, DATABASE_URL, SEED_ADMIN_PASSWORD, ERP_APP_URL
-npm install
-npx prisma migrate dev
-npm run db:seed
-npm run db:seed:cms
-npm run dev                 # portal on :3001
-```
 
 ```bash
 # Marketing site
 cd site
-cp env.example .env.local   # ERP_API_URL=http://localhost:3001
+cp env.example .env.local   # ERP_API_URL=http://localhost:3001 (or https://loopc-admin.vercel.app)
 npm install
 npm run dev                 # site on :3000
 ```
 
-Admin login: `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` in `erp/.env`.
+For local Portal + Admin + database setup, see the [`loopcstrategies-star/loopc-admin`](https://github.com/loopcstrategies-star/loopc-admin) repository.
 
 ## Key flows
 
-1. **Purchase:** `site/pricing` → portal `/signup` → `/checkout` → Razorpay (or mock) → webhook → ACTIVE → Open ERP (`ERP_APP_URL`)
+1. **Purchase:** `site/pricing` → `loopc-admin` `/signup` → `/checkout` → Razorpay → webhook → ACTIVE → Open BCS (`ERP_APP_URL`)
 2. **CMS:** Admin → Website → edits → `site/` via public APIs (~30s revalidate)
 3. **Plans:** Admin → Sales → Plans → reflected on `site/pricing`
-4. **Enquiries:** Contact form → portal `/api/public/contact` → Admin → Contacts
+4. **Enquiries:** Contact form → `loopc-admin` `/api/public/contact` → Admin → Contacts
 
 ## Domains
 
 | Host | App |
 |---|---|
-| `www.loopcstrategies.com` | Marketing (`site/`) |
-| Portal `APP_URL` (e.g. signup/checkout host) | Sales + customer account (`erp/`) |
-| `admin.loopcstrategies.com` | Super Admin only (same `erp/` deploy; host gate) |
-| `ERP_APP_URL` | External LoopC ERP product |
+| `www.loopcstrategies.com` | Marketing (`site/`, Vercel `loopc-website`) |
+| `loopc-admin.vercel.app` | Admin, customer portal, billing & CMS (Vercel `loopc-admin`) |
+| `ERP_APP_URL` | External LoopC BCS product |
 
 ## Environment
 
-- `erp/env.example` — database, auth, `ERP_APP_URL`, Razorpay, CORS, seed
-- `site/env.example` — `ERP_API_URL` / `NEXT_PUBLIC_ERP_URL` (portal public API + signup links)
+- `site/env.example` — `ERP_API_URL` / `NEXT_PUBLIC_ERP_URL` (pointing to `loopc-admin`)
